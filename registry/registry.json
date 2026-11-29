@@ -1,0 +1,146 @@
+{
+  "sources": {
+    "phuryn-pm-skills": {
+      "type": "repository",
+      "url": "https://github.com/phuryn/pm-skills",
+      "license": "MIT",
+      "trackedRef": "9af7bfd"
+    },
+    "mattpocock-skills": {
+      "type": "repository",
+      "url": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "trackedRef": "6f7f783"
+    },
+    "addyosmani-agent-skills": {
+      "type": "repository",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "trackedRef": "e997ac5"
+    },
+    "obra-superpowers": {
+      "type": "repository",
+      "url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "trackedRef": "22f0b46"
+    },
+    "lenny-skills": {
+      "type": "repository",
+      "url": "https://github.com/RefoundAI/lenny-skills",
+      "license": "MIT",
+      "trackedRef": "13598cc"
+    },
+    "alirezarezvani-claude-skills": {
+      "type": "repository",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "license": "MIT",
+      "trackedRef": "f565e66"
+    }
+  },
+  "skills": {
+    "customer-engagement": {
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "alirezarezvani-claude-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill covering evidence separation, multi-audience decision briefs, and customer-safe updates",
+      "lastReviewed": "2026-11-29"
+    },
+    "critical-review": {
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "mattpocock-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "addyosmani-agent-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill combining red-team, pre-mortem, assumption inversion, and adversarial lenses",
+      "lastReviewed": "2026-11-29"
+    },
+    "roadmap-and-release-planning": {
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "alirezarezvani-claude-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill covering outcome roadmaps, Now/Next/Later, lightweight prioritisation, and customer-safe views",
+      "lastReviewed": "2026-11-29"
+    },
+    "ai-feature-spec": {
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original evaluation-first AI feature specification skill with refusal boundaries and baseline comparison",
+      "lastReviewed": "2026-11-29"
+    },
+    "idea-refinement": {
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "addyosmani-agent-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "obra-superpowers",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill enforcing user-hypothesis-first, three orthogonal options (including no-new-feature), and separate diverge/converge turns",
+      "lastReviewed": "2026-11-29"
+    },
+    "prototype-building": {
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "mattpocock-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "addyosmani-agent-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "obra-superpowers",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill covering spike-first and thin-slice build loops, prototype safety, and handoff notes",
+      "lastReviewed": "2026-11-29"
+    }
+  }
+}

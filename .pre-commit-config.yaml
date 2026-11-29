@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: super-pm-validate
+        name: Validate super-pm skills and registry
+        entry: uv run python scripts/validate.py
+        language: system
+        pass_filenames: false
+        files: ^(skills/|registry/registry\.json|THIRD_PARTY_NOTICES\.md)
