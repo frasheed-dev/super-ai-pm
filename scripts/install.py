@@ -44,9 +44,11 @@ def select_skills(
     registry: dict,
     requested: list[str] | None,
     include_candidates: bool,
+    tier: str,
 ) -> list[str]:
     skills_meta = registry.get("skills", {})
     allowed_statuses = {"approved", "candidate"} if include_candidates else {"approved"}
+    allowed_tiers = {"core", "optional"} if tier == "all" else {tier}
 
     if requested:
         selected: list[str] = []
@@ -65,7 +67,9 @@ def select_skills(
     return sorted(
         name
         for name, meta in skills_meta.items()
-        if meta.get("status") in allowed_statuses and (SKILLS_DIR / name / "SKILL.md").is_file()
+        if meta.get("status") in allowed_statuses
+        and meta.get("tier", "core") in allowed_tiers
+        and (SKILLS_DIR / name / "SKILL.md").is_file()
     )
 
 
@@ -141,9 +145,15 @@ def main() -> int:
     parser.add_argument("--dest", type=Path, help="Custom destination directory (overrides --target).")
     parser.add_argument("--skill", action="append", help="Specific skill name to install (repeatable).")
     parser.add_argument(
+        "--tier",
+        choices=["core", "optional", "all"],
+        default="core",
+        help="Skill tier to install: `core` (default, <=10 skills), `optional`, or `all`.",
+    )
+    parser.add_argument(
         "--include-candidates",
         action="store_true",
-        help="Include `candidate` skills (for M1 pilot testing).",
+        help="Include `candidate` skills (for pilot/alpha testing).",
     )
     parser.add_argument("--uninstall", action="store_true", help="Uninstall super-pm managed skills.")
     parser.add_argument("--dry-run", action="store_true", help="Show planned changes without modifying files.")
@@ -157,7 +167,7 @@ def main() -> int:
         if args.uninstall:
             skills = args.skill or sorted(registry.get("skills", {}).keys())
         else:
-            skills = select_skills(registry, args.skill, args.include_candidates)
+            skills = select_skills(registry, args.skill, args.include_candidates, args.tier)
     except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

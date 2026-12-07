@@ -6,6 +6,12 @@
       "license": "MIT",
       "trackedRef": "9af7bfd"
     },
+    "phuryn-product-engineering": {
+      "type": "repository",
+      "url": "https://github.com/phuryn/product-engineering",
+      "license": "MIT",
+      "trackedRef": "90cbbb6"
+    },
     "mattpocock-skills": {
       "type": "repository",
       "url": "https://github.com/mattpocock/skills",
@@ -35,10 +41,41 @@
       "url": "https://github.com/alirezarezvani/claude-skills",
       "license": "MIT",
       "trackedRef": "f565e66"
+    },
+    "anthropics-skills": {
+      "type": "repository",
+      "url": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "trackedRef": "e4bb5d9"
+    },
+    "cathrynlavery-diagram-design": {
+      "type": "repository",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "license": "MIT",
+      "trackedRef": "main"
+    },
+    "ears-mavin": {
+      "type": "article",
+      "url": "https://alistairmavin.com/ears/",
+      "accessed": "2026-12-07",
+      "license": "all-rights-reserved"
+    },
+    "c4-model": {
+      "type": "article",
+      "url": "https://c4model.com/",
+      "accessed": "2026-12-07",
+      "license": "all-rights-reserved"
+    },
+    "diataxis": {
+      "type": "article",
+      "url": "https://diataxis.fr/",
+      "accessed": "2026-12-07",
+      "license": "all-rights-reserved"
     }
   },
   "skills": {
     "customer-engagement": {
+      "tier": "core",
       "status": "candidate",
       "license": "Apache-2.0",
       "sources": [
@@ -48,9 +85,10 @@
         }
       ],
       "modifications": "Original skill covering evidence separation, multi-audience decision briefs, and customer-safe updates",
-      "lastReviewed": "2026-11-29"
+      "lastReviewed": "2026-12-05"
     },
     "critical-review": {
+      "tier": "core",
       "status": "candidate",
       "license": "Apache-2.0",
       "sources": [
@@ -68,9 +106,10 @@
         }
       ],
       "modifications": "Original skill combining red-team, pre-mortem, assumption inversion, and adversarial lenses",
-      "lastReviewed": "2026-11-29"
+      "lastReviewed": "2026-12-05"
     },
     "roadmap-and-release-planning": {
+      "tier": "core",
       "status": "candidate",
       "license": "Apache-2.0",
       "sources": [
@@ -88,9 +127,10 @@
         }
       ],
       "modifications": "Original skill covering outcome roadmaps, Now/Next/Later, lightweight prioritisation, and customer-safe views",
-      "lastReviewed": "2026-11-29"
+      "lastReviewed": "2026-12-05"
     },
     "ai-feature-spec": {
+      "tier": "core",
       "status": "candidate",
       "license": "Apache-2.0",
       "sources": [
@@ -100,29 +140,10 @@
         }
       ],
       "modifications": "Original evaluation-first AI feature specification skill with refusal boundaries and baseline comparison",
-      "lastReviewed": "2026-11-29"
-    },
-    "idea-refinement": {
-      "status": "candidate",
-      "license": "Apache-2.0",
-      "sources": [
-        {
-          "id": "addyosmani-agent-skills",
-          "relation": "inspired"
-        },
-        {
-          "id": "obra-superpowers",
-          "relation": "inspired"
-        },
-        {
-          "id": "phuryn-pm-skills",
-          "relation": "inspired"
-        }
-      ],
-      "modifications": "Original skill enforcing user-hypothesis-first, three orthogonal options (including no-new-feature), and separate diverge/converge turns",
-      "lastReviewed": "2026-11-29"
+      "lastReviewed": "2026-12-05"
     },
     "prototype-building": {
+      "tier": "core",
       "status": "candidate",
       "license": "Apache-2.0",
       "sources": [
@@ -140,7 +161,141 @@
         }
       ],
       "modifications": "Original skill covering spike-first and thin-slice build loops, prototype safety, and handoff notes",
-      "lastReviewed": "2026-11-29"
+      "lastReviewed": "2026-12-05"
+    },
+    "solution-architecture": {
+      "tier": "core",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "addyosmani-agent-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "mattpocock-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "c4-model",
+          "relation": "inspired"
+        },
+        {
+          "id": "cathrynlavery-diagram-design",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill covering C4 boundaries, architecture trade-offs, failure modes, lightweight ADRs, Mermaid default, and optional diagram-design handoff",
+      "lastReviewed": "2026-12-07"
+    },
+    "srs-and-requirements": {
+      "tier": "core",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "ears-mavin",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "addyosmani-agent-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill using EARS syntax, banning untestable adjectives, and requiring a traceable acceptance and verification test matrix",
+      "lastReviewed": "2026-12-07"
+    },
+    "backlog-and-epics": {
+      "tier": "core",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "mattpocock-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill enforcing vertical slicing, INVEST readiness, risk-first sequencing, and traceable acceptance criteria for R&D tickets",
+      "lastReviewed": "2026-12-07"
+    },
+    "executive-communication": {
+      "tier": "core",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "anthropics-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "alirezarezvani-claude-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill using Pyramid Principle / BLUF framing under 400 words for executive visibility, R&D execution proof, and explicit decisions",
+      "lastReviewed": "2026-12-07"
+    },
+    "user-documentation": {
+      "tier": "core",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "diataxis",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-product-engineering",
+          "relation": "inspired"
+        },
+        {
+          "id": "anthropics-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill enforcing strict Diataxis mode separation, verified examples, and user-impact release notes",
+      "lastReviewed": "2026-12-07"
+    },
+    "idea-refinement": {
+      "tier": "optional",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "addyosmani-agent-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "obra-superpowers",
+          "relation": "inspired"
+        },
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original skill enforcing user-hypothesis-first, three orthogonal options (including no-new-feature), and separate diverge/converge turns",
+      "lastReviewed": "2026-12-05"
     }
   }
 }

@@ -2,10 +2,7 @@
 
 **Curated, agent-agnostic skills for AI Product Engineering.**
 
-`super-pm` gives senior product engineers, product managers, and product owners practical, opinionated agent skills for:
-
-- **Using AI for product engineering** — turning messy customer escalations into evidence records and multi-audience decision briefs, challenging weak plans before engineering starts, sequencing outcome roadmaps, and running fast throwaway spikes.
-- **Engineering products that include AI** — specifying and de-risking AI features *evaluation-first* against today's workflow before building demos or production code.
+`super-pm` gives senior and principal product engineers, product managers, and product owners a lean, high-signal set of skills (capped at **10 Core + 5 Optional**) covering the full **idea → architecture → prototype → SRS/testing → R&D tickets → user docs → release** lifecycle, plus customer engagement and executive visibility.
 
 Built on the open [Agent Skills specification](https://agentskills.io/specification). Works with **GitHub Copilot**, **Google Antigravity**, and **OpenCode**.
 
@@ -23,30 +20,51 @@ cd super-pm
 # 2. (Optional) Check your local environment
 python scripts/setup.py --profile user
 
-# 3. Preview where skills will be installed (dry-run)
+# 3. Preview where Core skills will be installed (dry-run)
 python scripts/install.py --target antigravity --include-candidates --dry-run
 
-# 4. Install into your agent (choose: antigravity, copilot, opencode, or all)
+# 4. Install the 10 Core skills (choose: antigravity, copilot, opencode, or all)
 python scripts/install.py --target antigravity --include-candidates
+
+# Optional: also install Optional-tier skills (e.g. idea-refinement)
+python scripts/install.py --target antigravity --tier all --include-candidates
 ```
 
 > **Note:** During pre-alpha, skills are marked `candidate` in `registry/registry.json`, so pass `--include-candidates`. The installer copies skills into your user-level agent folder, refuses to overwrite unmanaged skills without `--force`, and supports `--uninstall`.  
 > If you use Node.js 22.20+, the `skills/` layout is also compatible with `npx skills add frasheed-dev/super-pm -g --copy`.
 
-Start a **new conversation** in your agent and describe a real task naturally — your agent will auto-load the matching skill (or you can invoke one explicitly, e.g. *"Use the `critical-review` skill on this draft..."*).
+Start a **new conversation** in your agent and describe a real task naturally — your agent will auto-load the matching skill via progressive disclosure (or invoke one directly, e.g. *"Use `critical-review` on this draft..."*).
 
 ---
 
-## Included Skills (6)
+## Core Skills (10 — Default Install)
 
 | Skill | Use When |
 |---|---|
-| [`customer-engagement`](skills/customer-engagement/SKILL.md) | Turning mixed customer requests, tickets, sales notes, and R&D facts into one evidence record, multi-audience decision brief, and customer-safe update (with zero unapproved dates). |
-| [`critical-review`](skills/critical-review/SKILL.md) | Stress-testing a PRD, roadmap, or strategy using assumption inversion, pre-mortem failure chains, and four adversarial lenses before committing engineering time. |
-| [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Sequencing Now / Next / Later outcome roadmaps, making explicit scope cuts, and producing customer-safe roadmap views without leaking internal dates. |
-| [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Scoping an AI feature evaluation-first: comparing against a deterministic baseline, defining normal/ambiguous/must-decline eval cases, net time after verification, and UX for uncertainty. |
-| [`idea-refinement`](skills/idea-refinement/SKILL.md) | Widening the solution space before a PRD: user hypothesis first, three structurally different options (including a **no-new-feature** option), and separate diverge/converge turns. |
+| [`customer-engagement`](skills/customer-engagement/SKILL.md) | Turning mixed customer requests, tickets, sales notes, and R&D facts into a 4-bucket evidence record, multi-audience decision brief, and customer-safe update (zero unapproved dates). |
+| [`critical-review`](skills/critical-review/SKILL.md) | Stress-testing a plan, PRD, roadmap, or strategy using assumption inversion, pre-mortem failure chains, and four adversarial lenses before committing engineering time. |
+| [`solution-architecture`](skills/solution-architecture/SKILL.md) | Comparing technical architecture options (C4 boundaries, interfaces, failure modes, lightweight ADRs) with inline Mermaid diagrams and optional handoff to `diagram-design`. |
 | [`prototype-building`](skills/prototype-building/SKILL.md) | Running a 2-hour throwaway spike (comparing variants on ugly edge cases first) or a thin-slice demo with R&D handoff notes — using synthetic data only. |
+| [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Scoping an AI feature evaluation-first: comparing against a deterministic baseline, defining normal/ambiguous/must-decline eval cases, net time after verification, and UX for uncertainty. |
+| [`srs-and-requirements`](skills/srs-and-requirements/SKILL.md) | Writing unambiguous technical SRS/PRDs in **EARS syntax** (including unwanted-behavior rules), banning untestable adjectives, and generating a traceable acceptance & verification test matrix. |
+| [`backlog-and-epics`](skills/backlog-and-epics/SKILL.md) | Slicing approved requirements or prototype handoffs into vertical, INVEST-checked R&D epics and tickets with binary acceptance criteria and risk-first sequencing. |
+| [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Sequencing Now / Next / Later outcome roadmaps, making explicit scope cuts, and producing customer-safe roadmap views without leaking internal dates. |
+| [`executive-communication`](skills/executive-communication/SKILL.md) | Writing <= 1-page, answer-first (BLUF / Pyramid Principle) executive briefs highlighting customer impact, R&D execution proof, trade-offs, and binary asks. |
+| [`user-documentation`](skills/user-documentation/SKILL.md) | Writing user guides, tutorials, how-to guides, reference docs (**Diátaxis** — strictly one mode per doc), and user-impact release notes. |
+
+## Optional Skills (Opt-In via `--tier all` or `--skill <name>`)
+
+| Skill | Use When |
+|---|---|
+| [`idea-refinement`](skills/idea-refinement/SKILL.md) | Widening the solution space before a PRD: user hypothesis first, three structurally different options (including a **no-new-feature** option), and separate diverge/converge turns. |
+
+---
+
+## Recommended Optional Companion Skills
+
+`super-pm` never auto-fetches external skills at runtime. If you want editorial-grade HTML/SVG/PNG visuals (beyond inline Mermaid in `solution-architecture`), you can deliberately install this MIT-licensed companion skill:
+
+- **[`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design)** (MIT) — converts architecture specs or Mermaid diagrams into publication-grade HTML/SVG/PNG visuals locally (`npx skills add cathrynlavery/diagram-design`).
 
 ---
 
@@ -65,16 +83,16 @@ Start a **new conversation** in your agent and describe a real task naturally �
 
 ## Core Principles & Privacy
 
+- **Lean & capped.** Hard cap of 10 Core + 5 Optional skills to keep prompt-token overhead low (~600 tokens for Core) and trigger precision high.
 - **Human owns judgement.** Every skill explicitly lists what you must verify, decide, or approve.
 - **Local tools, your own AI.** `super-pm` scripts never call an external AI model or cloud service and collect no telemetry. Only the AI agent you already run sees your prompts — follow your organisation's data and model approval policies.
 - **Graceful degradation.** Skills are plain Markdown and require zero runtime dependencies.
-- **Reviewed content only.** Every skill has tracked provenance and license validation (`scripts/validate.py`).
 
 ---
 
 ## Known Limitations
 
-- **Experimental / pre-alpha:** Skills are actively being validated on real workflows; expect refinements to descriptions and templates before `v0.1.0`.
+- **Experimental / pre-alpha:** Skills are actively being validated on real workflows; expect refinements before `v0.1.0`.
 - **No document-processing CLI yet:** Reading/generating Office/PDF files is intentionally deferred until real usage proves it necessary.
 - **No parallel database or sync service:** `super-pm` works with Markdown and your existing trackers/CRM — it is not a PM SaaS tool.
 
@@ -90,7 +108,7 @@ Start a **new conversation** in your agent and describe a real task naturally �
 
 ## Roadmap / Planned Next
 
-- [ ] Promote validated pilot skills from `candidate` to `approved`
+- [ ] Complete messy-input A/B benchmarks and neighbour-pair trigger tests across all 10 Core skills
+- [ ] Promote validated skills from `candidate` to `approved`
 - [ ] Gather feedback from external testers across product engineering, PM, and PO roles
-- [ ] Add next high-leverage skills only on observed need (top candidates: technical SRS/requirements with verification matrix, R&D ticket breakdown, user documentation, executive communication)
-- [ ] Add automated neighbour-pair trigger tests before tagging `v0.1.0`
+- [ ] Add remaining Optional skills (`stakeholder-alignment`, `feedback-synthesis`, `presentation-storyline`, `meetings-and-workshops`) only on observed need

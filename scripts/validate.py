@@ -27,6 +27,9 @@ NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
 
 MAX_SKILL_LINES = 500
+MAX_CORE_SKILLS = 10
+MAX_OPTIONAL_SKILLS = 5
+VALID_TIERS = {"core", "optional"}
 VALID_STATUSES = {"candidate", "approved", "retired"}
 VALID_RELATIONS = {"adopted", "adapted", "inspired", "reference-only"}
 ACCEPTED_REUSE_LICENSES = {
@@ -146,13 +149,24 @@ def validate_registry(skill_dirs: set[str]) -> list[str]:
         if skill_name not in skills:
             errors.append(f"[{skill_name}] Skill directory is not registered in registry/registry.json.")
 
+    core_count = 0
+    optional_count = 0
+
     for skill_name, meta in skills.items():
         if not isinstance(meta, dict):
             errors.append(f"[registry:{skill_name}] Entry must be an object.")
             continue
+        tier = meta.get("tier")
+        if tier not in VALID_TIERS:
+            errors.append(f"[registry:{skill_name}] Invalid or missing `tier` {tier!r} (expected 'core' or 'optional').")
         status = meta.get("status")
         if status not in VALID_STATUSES:
             errors.append(f"[registry:{skill_name}] Invalid status {status!r}.")
+        if status != "retired":
+            if tier == "core":
+                core_count += 1
+            elif tier == "optional":
+                optional_count += 1
         if status != "retired" and skill_name not in skill_dirs:
             errors.append(f"[registry:{skill_name}] Registered skill has no directory under skills/{skill_name}/.")
         if not meta.get("license"):
@@ -189,6 +203,11 @@ def validate_registry(skill_dirs: set[str]) -> list[str]:
                     errors.append(f"[registry:{skill_name}] {relation} skill must include upstream LICENSE in skills/{skill_name}/.")
                 if src_id not in notices_text and src.get("url", "") not in notices_text:
                     errors.append(f"[registry:{skill_name}] {relation} source {src_id!r} must be listed in THIRD_PARTY_NOTICES.md.")
+
+    if core_count > MAX_CORE_SKILLS:
+        errors.append(f"[registry] Active core skills ({core_count}) exceed hard cap of {MAX_CORE_SKILLS}.")
+    if optional_count > MAX_OPTIONAL_SKILLS:
+        errors.append(f"[registry] Active optional skills ({optional_count}) exceed hard cap of {MAX_OPTIONAL_SKILLS}.")
 
     return errors
 
