@@ -82,7 +82,7 @@
   "skills": {
     "customer-engagement": {
       "tier": "core",
-      "status": "candidate",
+      "status": "approved",
       "license": "Apache-2.0",
       "sources": [
         {
@@ -95,7 +95,7 @@
     },
     "critical-review": {
       "tier": "core",
-      "status": "candidate",
+      "status": "approved",
       "license": "Apache-2.0",
       "sources": [
         {
@@ -137,7 +137,7 @@
     },
     "ai-feature-spec": {
       "tier": "core",
-      "status": "candidate",
+      "status": "approved",
       "license": "Apache-2.0",
       "sources": [
         {
