@@ -13,7 +13,7 @@ Turn noisy customer requests into one consistent evidence record, audience-speci
 ## When to use / when not to use
 
 - **Use** when handling a customer request, renewal escalation, executive business review, beta-programme check-in, or preparing one decision for multiple audiences (customer, sales/CS, R&D, executives).
-- **Do not use** to stress-test a strategy or PRD (use `critical-review`), to re-sequence a full quarterly roadmap (use `roadmap-and-release-planning`), or to explore product alternatives from scratch (use `idea-refinement` if installed).
+- **Do not use** to stress-test a strategy or PRD (use `critical-review`), to re-sequence a full quarterly roadmap (use `roadmap-and-release-planning`), for multi-stakeholder internal alignment (use `stakeholder-alignment` if installed), or to explore product alternatives from scratch (use `idea-refinement` if installed).
 
 ## Inputs
 

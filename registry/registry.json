@@ -304,8 +304,80 @@
           "relation": "inspired"
         }
       ],
-      "modifications": "Original skill enforcing user-hypothesis-first, three orthogonal options (including no-new-feature), and separate diverge/converge turns",
-      "lastReviewed": "2026-12-05"
+      "modifications": "Original capability enforcing user-hypothesis-first, three orthogonal options (including no-new-feature), and separate diverge/converge turns",
+      "lastReviewed": "2026-12-08"
+    },
+    "product-strategy": {
+      "tier": "optional",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "konglong87-superPM",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original capability framing multi-quarter strategic bets with explicit not-doing choices, leading signals, and falsifiable kill/pivot criteria",
+      "lastReviewed": "2026-12-08"
+    },
+    "stakeholder-alignment": {
+      "tier": "optional",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original capability covering internal stakeholder incentive maps, RAPID decision rights, pre-wiring sequences, and escalation points",
+      "lastReviewed": "2026-12-08"
+    },
+    "feedback-synthesis": {
+      "tier": "optional",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "phuryn-pm-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "lenny-skills",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original capability for evidence-weighted theme clustering across feedback batches with unique-source counts and selection-bias checks",
+      "lastReviewed": "2026-12-08"
+    },
+    "presentation-storyline": {
+      "tier": "optional",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "id": "anthropics-skills",
+          "relation": "inspired"
+        },
+        {
+          "id": "cathrynlavery-diagram-design",
+          "relation": "inspired"
+        }
+      ],
+      "modifications": "Original capability structuring decks into assertion-evidence storylines, speaker notes, tough Q&A, and optional diagram-design handoff",
+      "lastReviewed": "2026-12-08"
     }
   }
 }
