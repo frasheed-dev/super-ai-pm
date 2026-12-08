@@ -10,9 +10,9 @@ repos:
         entry: python scripts/check_private_paths.py
         language: system
         pass_filenames: false
-      - id: super-pm-validate
-        name: Validate super-pm skills and registry
-        entry: uv run python scripts/validate.py
+      - id: ai-pm-validate
+        name: Validate super-ai-pm capabilities and registry
+        entry: uv run ai-pm validate
         language: system
         pass_filenames: false
         files: ^(skills/|registry/registry\.json|THIRD_PARTY_NOTICES\.md)

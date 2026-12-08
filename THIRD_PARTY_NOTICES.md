@@ -1,15 +1,16 @@
 # Third-Party Notices
 
-This file lists third-party repositories and works whose text is `adopted` or `adapted` in `super-pm` skills or tools, together with their copyright notices and licenses.
+This file lists third-party repositories and works whose text is `adopted` or `adapted` in `super-ai-pm` capabilities or tools, together with their copyright notices and licenses.
 
 ## Adopted / Adapted Works
 
-_None yet. All shipped `super-pm` skills are written in original wording under Apache-2.0._
+_None yet. All shipped `super-ai-pm` capabilities are written in original wording under Apache-2.0._
 
 ## Inspired-By Acknowledgements (No Text Copied)
 
-The following open-source repositories and public frameworks inspired ideas, structure, or methods in `super-pm` (recorded as `inspired` in `registry/registry.json`; no upstream text was copied):
+The following open-source repositories and public frameworks inspired ideas, structure, or methods in `super-ai-pm` (recorded as `inspired` in `registry/registry.json`; no upstream text was copied):
 
+- `konglong87/superPM` (MIT) — https://github.com/konglong87/superPM
 - `phuryn/pm-skills` (MIT) — https://github.com/phuryn/pm-skills
 - `phuryn/product-engineering` (MIT) — https://github.com/phuryn/product-engineering
 - `mattpocock/skills` (MIT) — https://github.com/mattpocock/skills

@@ -1,8 +1,8 @@
-# super-pm
+# super-ai-pm
 
-**Curated, agent-agnostic skills for AI Product Engineering.**
+**Curated, agent-agnostic capabilities for AI Product Engineering.**
 
-`super-pm` gives senior and principal product engineers, product managers, and product owners a lean, high-signal set of skills (capped at **10 Core + 5 Optional**) covering the full **idea → architecture → prototype → SRS/testing → R&D tickets → user docs → release** lifecycle, plus customer engagement and executive visibility.
+`super-ai-pm` gives senior and principal product engineers, product managers, and product owners a lean, high-signal set of capabilities (capped at **10 Core + 5 Optional**) covering the full **idea → architecture → prototype → SRS/testing → R&D tickets → user docs → release** lifecycle, plus customer engagement and executive visibility.
 
 Built on the open [Agent Skills specification](https://agentskills.io/specification). Works with **GitHub Copilot**, **Google Antigravity**, and **OpenCode**.
 
@@ -10,28 +10,28 @@ Built on the open [Agent Skills specification](https://agentskills.io/specificat
 
 ## Five-Minute Quickstart
 
-**Prerequisites:** Git and Python 3.11+ (zero runtime packages needed for skills).
+**Prerequisites:** Git and Python 3.11+ (zero runtime packages needed for capabilities).
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/frasheed-dev/super-pm.git
-cd super-pm
+git clone https://github.com/frasheed-dev/super-ai-pm.git
+cd super-ai-pm
 
 # 2. (Optional) Check your local environment
-python scripts/setup.py --profile user
+uv run ai-pm doctor --profile user
 
-# 3. Preview where Core skills will be installed (dry-run)
-python scripts/install.py --target antigravity --include-candidates --dry-run
+# 3. Preview where Core capabilities will be installed (dry-run)
+uv run ai-pm install --target antigravity --dry-run
 
-# 4. Install the 10 Core skills (choose: antigravity, copilot, opencode, or all)
-python scripts/install.py --target antigravity --include-candidates
+# 4. Install the 10 Core capabilities (choose: antigravity, copilot, opencode, or all)
+uv run ai-pm install --target antigravity
 
-# Optional: also install Optional-tier skills (e.g. idea-refinement)
-python scripts/install.py --target antigravity --tier all --include-candidates
+# Optional: also install Optional-tier capabilities (e.g. idea-refinement)
+uv run ai-pm install --target antigravity --tier all
 ```
 
-> **Note:** During pre-alpha, skills are marked `candidate` in `registry/registry.json`, so pass `--include-candidates`. The installer copies skills into your user-level agent folder, refuses to overwrite unmanaged skills without `--force`, and supports `--uninstall`.  
-> If you use Node.js 22.20+, the `skills/` layout is also compatible with `npx skills add frasheed-dev/super-pm -g --copy`.
+> **Note:** During pre-alpha, capabilities are `candidate` status and install by default with a warning banner (pass `--approved-only` to exclude candidates). The installer copies capabilities into your user-level agent folder, refuses to overwrite unmanaged folders without `--force`, and supports `ai-pm uninstall`.  
+> If you use Node.js 22.20+, the `skills/` layout is also compatible with `npx skills add frasheed-dev/super-ai-pm -g --copy`.
 
 Start a **new conversation** in your agent and describe a real task naturally — your agent will auto-load the matching skill via progressive disclosure (or invoke one directly, e.g. *"Use `critical-review` on this draft..."*).
 
@@ -62,7 +62,7 @@ Start a **new conversation** in your agent and describe a real task naturally �
 
 ## Recommended Optional Companion Skills
 
-`super-pm` never auto-fetches external skills at runtime. If you want editorial-grade HTML/SVG/PNG visuals (beyond inline Mermaid in `solution-architecture`), you can deliberately install this MIT-licensed companion skill:
+`super-ai-pm` never auto-fetches external capabilities at runtime. If you want editorial-grade HTML/SVG/PNG visuals (beyond inline Mermaid in `solution-architecture`), you can deliberately install this MIT-licensed companion:
 
 - **[`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design)** (MIT) — converts architecture specs or Mermaid diagrams into publication-grade HTML/SVG/PNG visuals locally (`npx skills add cathrynlavery/diagram-design`).
 
@@ -85,16 +85,16 @@ Start a **new conversation** in your agent and describe a real task naturally �
 
 - **Lean & capped.** Hard cap of 10 Core + 5 Optional skills to keep prompt-token overhead low (~600 tokens for Core) and trigger precision high.
 - **Human owns judgement.** Every skill explicitly lists what you must verify, decide, or approve.
-- **Local tools, your own AI.** `super-pm` scripts never call an external AI model or cloud service and collect no telemetry. Only the AI agent you already run sees your prompts — follow your organisation's data and model approval policies.
-- **Graceful degradation.** Skills are plain Markdown and require zero runtime dependencies.
+- **Local tools, your own AI.** `super-ai-pm` tools never call an external AI model or cloud service and collect no telemetry. Only the AI agent you already run sees your prompts — follow your organisation's data and model approval policies.
+- **Graceful degradation.** Capabilities are plain Markdown and require zero runtime dependencies.
 
 ---
 
 ## Known Limitations
 
-- **Experimental / pre-alpha:** Skills are actively being validated on real workflows; expect refinements before `v0.1.0`.
+- **Experimental / pre-alpha:** Capabilities are actively being validated on real workflows; expect refinements before `v0.1.0`.
 - **No document-processing CLI yet:** Reading/generating Office/PDF files is intentionally deferred until real usage proves it necessary.
-- **No parallel database or sync service:** `super-pm` works with Markdown and your existing trackers/CRM — it is not a PM SaaS tool.
+- **No parallel database or sync service:** `super-ai-pm` works with Markdown and your existing trackers/CRM — it is not a PM SaaS tool.
 
 ---
 

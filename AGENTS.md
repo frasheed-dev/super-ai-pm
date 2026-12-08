@@ -1,24 +1,30 @@
-# AGENTS.md — Repository Rules for super-pm
+# AGENTS.md — Repository Rules for super-ai-pm
 
-Read the project architecture, milestone, and catalogue docs before making architectural or scope changes. Do not commit internal planning, governance, or personal workspace notes (such as an outer `.docs/` folder) into this repository.
+Read private maintainer notes (ignored `.docs/` outside this clone) if present before making architectural or scope changes. Never commit `.docs/`, `DEV_DASHBOARD*.md`, or `*.local.md` into this repository.
 
-## Boundaries
+## Boundaries & Privacy
 
-- **This repository is public (or prepared for public release).** Never commit confidential, employer-specific, customer-specific, or person-specific information, internal URLs, credentials, or private operating notes.
-- **Fictional examples only.** Every scenario, company, person, metric, and worked example must be invented from scratch.
-- **Generic, reusable methods only.** Product data (customers, feedback, roadmaps, decisions, meeting notes) belongs in the user's workspace or tracker, never in this repo.
+- **Public repository only.** Never commit confidential, employer-specific, customer-specific, or person-specific information, internal URLs, credentials, or private notes.
+- **Privacy guard.** `scripts/check_private_paths.py` runs in pre-commit and CI to block `.docs/`, `DEV_DASHBOARD*`, and `*.local.md`.
+- **Fictional examples only.** Every scenario, company, person, metric, and evaluation case must be invented from scratch. Never use a real person's name or likeness as a persona.
+- **Generic, reusable methods only.** Product data belongs in the user's workspace or tracker, never in this repo.
 
-## Licensing and Provenance
+## Terminology Policy
+
+- Use **`super-ai-pm`** (project/repo), **`ai-pm`** (CLI), and **"capabilities"** in prose and taglines.
+- Keep **"skill"** only where formats or tools mandate it: `SKILL.md`, the `skills/` folder, target paths (`~/.copilot/skills`), the Agent Skills specification link, `npx skills`, the registry key `skills`, and `.agents/skills/skill-authoring`.
+
+## Licensing, Provenance & DCO
 
 - Original content and tools are licensed under **Apache-2.0**.
-- Permitted inbound licenses for adapted/adopted skill text: MIT, BSD-2/3, ISC, Apache-2.0, CC0, Unlicense (CC-BY-4.0 for reference docs only).
-- Excluded: GPL/LGPL/AGPL, CC-BY-NC/ND/NC-SA, and unlicensed repos (reference-only at most).
-- Articles, books, and talks are **ideas only** (`inspired`); never commit raw article text and never copy wording. Fetched or converted material lives only in gitignored `.cache/`.
-- Every shipped skill must be registered in `registry/registry.json` with accurate provenance and license notices.
+- Permitted inbound licenses for `adopted`/`adapted` text: MIT, BSD-2/3, ISC, Apache-2.0, CC0, Unlicense. Repository sources must be pinned to a commit SHA or release tag (never a branch name).
+- Excluded: GPL/LGPL/AGPL, CC-BY-NC/ND/NC-SA, and unlicensed repos (`reference-only` at most).
+- Articles, books, and talks are **ideas only** (`inspired`); never commit raw text and never copy wording.
+- Sign off every commit with DCO (`git commit -s`). Never rewrite published git history.
 
-## Engineering and Milestone Discipline
+## Engineering & Evidence Rules
 
-- **Work one milestone at a time.** Do not build M1+ tools or skills ahead of the current milestone gate in `.docs/milestones.md`.
-- **Evidence before expansion.** Do not build CLI tools or add skills without recorded evidence of need.
-- **Local-only tools.** Tools in this repository must never call an AI model or cloud service and must collect no telemetry.
-- **Validate before commit.** Run the repository validator and secret scanner (`gitleaks`) once established in M1 before committing or pushing.
+- **Evidence before expansion.** Public claims in `README.md` must be backed by `evals/` results, honestly labelled (`self` vs. `independent`).
+- **Capped and curated.** Hard caps: **10 Core + 5 Optional** capabilities (enforced by `ai-pm validate`).
+- **Local-only tools.** Repository scripts never call an AI model or cloud service and collect no telemetry.
+- **Validate before every commit:** run `uv run ai-pm validate`, `uv run pytest -q`, `python scripts/check_private_paths.py --all-tracked`, and `gitleaks`.

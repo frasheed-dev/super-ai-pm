@@ -52,7 +52,13 @@
       "type": "repository",
       "url": "https://github.com/cathrynlavery/diagram-design",
       "license": "MIT",
-      "trackedRef": "main"
+      "trackedRef": "6b8ce869315da52c66f9b396fdaeeb0792281949"
+    },
+    "konglong87-superPM": {
+      "type": "repository",
+      "url": "https://github.com/konglong87/superPM",
+      "license": "MIT",
+      "trackedRef": "312a4d3"
     },
     "ears-mavin": {
       "type": "article",

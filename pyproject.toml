@@ -1,25 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
-name = "super-pm"
+name = "super-ai-pm"
 version = "0.1.0a0"
-description = "Agent skills and local-only tools for AI Product Engineering"
+description = "Curated, agent-agnostic capabilities and local-only tools for AI Product Engineering"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
-# Skills themselves require zero runtime Python packages (graceful degradation).
+# Capabilities themselves require zero runtime Python packages (graceful degradation).
 dependencies = []
 
+[project.scripts]
+ai-pm = "ai_pm.cli:main"
+
 [project.optional-dependencies]
+validate = [
+  "pyyaml>=6.0.2",
+]
 dev = [
   "pyyaml>=6.0.2",
   "pre-commit>=4.0.0",
+  "pytest>=8.0.0",
 ]
 
 [dependency-groups]
 dev = [
   "pyyaml>=6.0.2",
   "pre-commit>=4.0.0",
+  "pytest>=8.0.0",
 ]
 
+[tool.hatch.build.targets.wheel]
+# Thin dispatcher only; capability folders stay in the repository clone (not bundled into wheel).
+packages = ["src/ai_pm"]
+
 [tool.uv]
-# No installable Python package yet; supm CLI is built only when friction justifies it (architecture §8).
-package = false
+package = true
