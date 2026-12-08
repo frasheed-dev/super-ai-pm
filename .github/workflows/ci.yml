@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate & Installer Dry-Run (${{ matrix.os }})
+    name: Validate, Test & Installer (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -32,18 +32,47 @@ jobs:
       - name: Sync dependencies
         run: uv sync --frozen
 
-      - name: Validate skills and registry
-        run: uv run python scripts/validate.py
+      - name: Privacy guard (all tracked files)
+        run: python scripts/check_private_paths.py --all-tracked
+
+      - name: Validate capabilities and registry
+        run: uv run ai-pm validate
+
+      - name: Run pytest suite
+        run: uv run pytest -q
 
       - name: Verify installer dry-run and temp install/uninstall
         shell: bash
         run: |
-          python scripts/install.py --dest ./tmp-install-test --include-candidates --dry-run
-          python scripts/install.py --dest ./tmp-install-test --include-candidates
-          python scripts/install.py --dest ./tmp-install-test --uninstall
+          uv run ai-pm install --dest ./tmp-install-test --dry-run
+          uv run ai-pm install --dest ./tmp-install-test
+          uv run ai-pm uninstall --dest ./tmp-install-test
 
       - name: Check user environment probe (JSON)
-        run: python scripts/setup.py --profile user --json
+        run: uv run ai-pm doctor --profile user --json
+
+  dco:
+    name: DCO Sign-off Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify DCO Signed-off-by
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python scripts/check_dco.py --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}"
+          else
+            python scripts/check_dco.py --base "${{ github.event.before }}" --head "${{ github.sha }}"
+          fi
 
   secret-scan:
     name: Gitleaks Secret Scan
