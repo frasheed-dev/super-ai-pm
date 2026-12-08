@@ -12,11 +12,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def is_private_path(rel_path: str) -> bool:
-    norm = rel_path.replace("\\", "/").lstrip("./")
-    parts = norm.split("/")
+    norm = rel_path.replace("\\", "/")
+    while norm.startswith("./"):
+        norm = norm[2:]
+    norm = norm.lstrip("/")
+    parts = [p for p in norm.split("/") if p]
     filename = parts[-1] if parts else norm
-    if parts and parts[0].lower() == ".docs":
-        return True
     if any(p.lower() == ".docs" for p in parts):
         return True
     if filename.upper().startswith("DEV_DASHBOARD"):

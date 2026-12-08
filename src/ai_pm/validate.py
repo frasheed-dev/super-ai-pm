@@ -251,9 +251,10 @@ def check_deny_list(repo_root: Path, deny_file: Path) -> list[str]:
     if not terms:
         return []
     patterns = [(t, re.compile(rf"\b{re.escape(t)}\b", re.IGNORECASE)) for t in terms]
+    deny_resolved = deny_file.resolve()
     errors: list[str] = []
     for path in repo_root.rglob("*"):
-        if not path.is_file():
+        if not path.is_file() or path.resolve() == deny_resolved:
             continue
         if any(part in {".git", ".venv", ".cache", "__pycache__"} for part in path.parts):
             continue
