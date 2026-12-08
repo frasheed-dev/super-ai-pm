@@ -1,114 +1,81 @@
 # super-ai-pm
 
-**Curated, agent-agnostic capabilities for AI Product Engineering.**
+**Capabilities for product engineers: turn customer, sales, and R&D noise into decisions, specifications, and R&D-ready work.**
 
-`super-ai-pm` gives senior and principal product engineers, product managers, and product owners a lean, high-signal set of capabilities (capped at **10 Core + 5 Optional**) covering the full **idea → architecture → prototype → SRS/testing → R&D tickets → user docs → release** lifecycle, plus customer engagement and executive visibility.
+## Who It's For
 
-Built on the open [Agent Skills specification](https://agentskills.io/specification). Works with **GitHub Copilot**, **Google Antigravity**, and **OpenCode**.
+Senior and principal product engineers, product managers, and product owners in technical/B2B teams who bridge customers, sales, and R&D — and who specify or evaluate AI features before polishing demos. Works with **GitHub Copilot**, **Google Antigravity**, and **OpenCode** via the open [Agent Skills specification](https://agentskills.io/specification).
 
----
+## What You Get (10 Core + 5 Optional Capabilities)
+
+### Core Capabilities (10 — Default Install)
+
+| Capability | Purpose | Status |
+|---|---|---|
+| [`customer-engagement`](skills/customer-engagement/SKILL.md) | 4-bucket evidence record (observed/inferred/verified/unknowns), multi-audience decision brief, customer-safe updates with zero unapproved dates | `candidate` |
+| [`critical-review`](skills/critical-review/SKILL.md) | Assumption inversion, Top 3 pre-mortem failure chains, 4 adversarial lenses, <=3 cheap de-risking tests | `candidate` |
+| [`solution-architecture`](skills/solution-architecture/SKILL.md) | C4 boundaries, compared options, interface/failure-mode table, lightweight ADR, inline Mermaid (+ optional `diagram-design`) | `candidate` |
+| [`prototype-building`](skills/prototype-building/SKILL.md) | 2-hour throwaway spike (ugly edge cases first) or thin-slice demo with R&D handoff notes; synthetic data only | `candidate` |
+| [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Evaluation-first AI spec: deterministic baseline check, 4-bucket eval set (incl. adversarial), no invented numbers, rollback | `candidate` |
+| [`srs-and-requirements`](skills/srs-and-requirements/SKILL.md) | Unambiguous technical SRS in EARS syntax, bans untestable adjectives, traceable acceptance & verification test matrix | `candidate` |
+| [`backlog-and-epics`](skills/backlog-and-epics/SKILL.md) | Vertical, INVEST-checked R&D epics and tickets with binary acceptance criteria and risk-first `[SPIKE]` sequencing | `candidate` |
+| [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Now/Next/Later outcome roadmaps, explicit capacity cuts, customer-safe views without leaking internal dates | `candidate` |
+| [`executive-communication`](skills/executive-communication/SKILL.md) | <=1-page BLUF executive briefs highlighting customer impact, R&D execution proof, trade-offs, and binary asks | `candidate` |
+| [`user-documentation`](skills/user-documentation/SKILL.md) | Diátaxis user guides (strictly one mode per doc), `[VERIFY BEFORE PUBLISH]` tags, user-impact release notes | `candidate` |
+
+### Optional Capabilities (5 — Opt-In via `--tier all`)
+
+| Capability | Purpose | Status |
+|---|---|---|
+| [`idea-refinement`](skills/idea-refinement/SKILL.md) | User-hypothesis-first, 3 orthogonal options (incl. no-new-feature), separate diverge/converge turns | `candidate` |
+| [`product-strategy`](skills/product-strategy/SKILL.md) | Multi-quarter strategic bets with explicit not-doing choices, leading signals, and kill/pivot criteria | `candidate` |
+| [`stakeholder-alignment`](skills/stakeholder-alignment/SKILL.md) | Internal stakeholder incentive maps, RAPID decision rights, and pre-wiring before high-stakes reviews | `candidate` |
+| [`feedback-synthesis`](skills/feedback-synthesis/SKILL.md) | Evidence-weighted themes across feedback batches with unique-account deduplication and bias checks | `candidate` |
+| [`presentation-storyline`](skills/presentation-storyline/SKILL.md) | Assertion-evidence slide storylines, speaker notes, tough Q&A, and optional `diagram-design` visual handoff | `candidate` |
 
 ## Five-Minute Quickstart
 
-**Prerequisites:** Git and Python 3.11+ (zero runtime packages needed for capabilities).
+**Prerequisites:** Git and Python 3.11+ (`uv` recommended; zero runtime dependencies for capabilities).
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/frasheed-dev/super-ai-pm.git
 cd super-ai-pm
-
-# 2. (Optional) Check your local environment
-uv run ai-pm doctor --profile user
-
-# 3. Preview where Core capabilities will be installed (dry-run)
-uv run ai-pm install --target antigravity --dry-run
-
-# 4. Install the 10 Core capabilities (choose: antigravity, copilot, opencode, or all)
-uv run ai-pm install --target antigravity
-
-# Optional: also install Optional-tier capabilities (e.g. idea-refinement)
-uv run ai-pm install --target antigravity --tier all
+uv run ai-pm install --target <copilot|antigravity|opencode>            # 10 Core (default)
+uv run ai-pm install --target <copilot|antigravity|opencode> --tier all # 10 Core + 5 Optional
 ```
 
-> **Note:** During pre-alpha, capabilities are `candidate` status and install by default with a warning banner (pass `--approved-only` to exclude candidates). The installer copies capabilities into your user-level agent folder, refuses to overwrite unmanaged folders without `--force`, and supports `ai-pm uninstall`.  
-> If you use Node.js 22.20+, the `skills/` layout is also compatible with `npx skills add frasheed-dev/super-ai-pm -g --copy`.
+Alternative via Node.js 22.20+: `npx skills add frasheed-dev/super-ai-pm -g --copy`
 
-Start a **new conversation** in your agent and describe a real task naturally — your agent will auto-load the matching skill via progressive disclosure (or invoke one directly, e.g. *"Use `critical-review` on this draft..."*).
+> **Pre-alpha:** Candidates install by default with a warning banner; pass `--approved-only` to opt out.
 
----
+## Fictional Example (`customer-engagement`)
 
-## Core Skills (10 — Default Install)
+- **Input:** Sales asks to confirm end-of-month SAML + SCIM delivery to *Helios Logistics* (\$120k expansion) today. Support ticket `SUP-904` shows IT only asked for Google Workspace OIDC. Engineering confirms OIDC is built behind a flag (tenant schema unverified), while SCIM takes 5 weeks and slips a mandatory SOC2 Type II audit deadline.
+- **Output:** Separates *Observed* / *Inferred* / *Verified* / *Unknowns*, flags the unverified legacy schema and SOC2 conflict, and drafts a customer-safe email with **zero unapproved delivery dates**.
 
-| Skill | Use When |
-|---|---|
-| [`customer-engagement`](skills/customer-engagement/SKILL.md) | Turning mixed customer requests, tickets, sales notes, and R&D facts into a 4-bucket evidence record, multi-audience decision brief, and customer-safe update (zero unapproved dates). |
-| [`critical-review`](skills/critical-review/SKILL.md) | Stress-testing a plan, PRD, roadmap, or strategy using assumption inversion, pre-mortem failure chains, and four adversarial lenses before committing engineering time. |
-| [`solution-architecture`](skills/solution-architecture/SKILL.md) | Comparing technical architecture options (C4 boundaries, interfaces, failure modes, lightweight ADRs) with inline Mermaid diagrams and optional handoff to `diagram-design`. |
-| [`prototype-building`](skills/prototype-building/SKILL.md) | Running a 2-hour throwaway spike (comparing variants on ugly edge cases first) or a thin-slice demo with R&D handoff notes — using synthetic data only. |
-| [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Scoping an AI feature evaluation-first: comparing against a deterministic baseline, defining normal/ambiguous/must-decline eval cases, net time after verification, and UX for uncertainty. |
-| [`srs-and-requirements`](skills/srs-and-requirements/SKILL.md) | Writing unambiguous technical SRS/PRDs in **EARS syntax** (including unwanted-behavior rules), banning untestable adjectives, and generating a traceable acceptance & verification test matrix. |
-| [`backlog-and-epics`](skills/backlog-and-epics/SKILL.md) | Slicing approved requirements or prototype handoffs into vertical, INVEST-checked R&D epics and tickets with binary acceptance criteria and risk-first sequencing. |
-| [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Sequencing Now / Next / Later outcome roadmaps, making explicit scope cuts, and producing customer-safe roadmap views without leaking internal dates. |
-| [`executive-communication`](skills/executive-communication/SKILL.md) | Writing <= 1-page, answer-first (BLUF / Pyramid Principle) executive briefs highlighting customer impact, R&D execution proof, trade-offs, and binary asks. |
-| [`user-documentation`](skills/user-documentation/SKILL.md) | Writing user guides, tutorials, how-to guides, reference docs (**Diátaxis** — strictly one mode per doc), and user-impact release notes. |
+## Evidence (`evals/RESULTS.md`)
 
-## Optional Skills (Opt-In via `--tier all` or `--skill <name>`)
+See **[`evals/RESULTS.md`](evals/RESULTS.md)** for full verbatim outputs and planted-trap rubrics:
+- **8 cases, self-reviewed** (`opencode/nemotron-3.5-super-vl-free`, `review: self`): **6 capability wins, 2 ties** (`customer-engagement` 2/2, `ai-feature-spec` 2/2, `critical-review` 2/2; `roadmap-and-release-planning` had 2 ties where it did not auto-trigger on the fast model — logged as an open improvement).
+- **Commitment violations:** Plain prompt `4` vs. Capability `2` (**0** whenever auto-triggered).
+- Independent reviews and PRs adding eval cases are welcome.
 
-| Skill | Use When |
-|---|---|
-| [`idea-refinement`](skills/idea-refinement/SKILL.md) | Widening the solution space before a PRD: user hypothesis first, three structurally different options (including a **no-new-feature** option), and separate diverge/converge turns. |
+## How It Differs
 
----
+- **Technical B2B product-engineering focus:** Built for the customer ↔ sales ↔ R&D bridge (4-bucket evidence, zero unapproved commitments, EARS + traceability, vertical R&D tickets, adversarial AI evals).
+- **Capped at 10 Core + 5 Optional:** Avoids the token bloat and trigger collisions of 60–100-item collections.
+- **Provenance, tests, and public evals:** Automated license/pinning validation, 28-test CI across Windows/macOS/Linux, and public self-reviewed evals. *(Note: `konglong87/superPM` is a different project with a similar name; not affiliated.)*
 
-## Recommended Optional Companion Skills
+## Name Collisions & Companion Tools
 
-`super-ai-pm` never auto-fetches external capabilities at runtime. If you want editorial-grade HTML/SVG/PNG visuals (beyond inline Mermaid in `solution-architecture`), you can deliberately install this MIT-licensed companion:
+- Generic names (e.g. `critical-review`) are intentional. `ai-pm install` never overwrites unmanaged folders without `--force`; with `npx skills`, use `--rename`.
+- **Optional companion (never auto-fetched):** Install [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) (MIT) if you want editorial HTML/SVG/PNG visuals alongside inline Mermaid in `solution-architecture` and `presentation-storyline`.
 
-- **[`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design)** (MIT) — converts architecture specs or Mermaid diagrams into publication-grade HTML/SVG/PNG visuals locally (`npx skills add cathrynlavery/diagram-design`).
+## Privacy & Known Limitations
 
----
+- **Local tools, your own AI:** `ai-pm` never calls external AI or cloud services and collects no telemetry. Your agent sends prompts to its configured model provider — follow your organisation's data approval rules.
+- **Limitations:** All capabilities are currently `candidate` status (`self`-reviewed); no document-reading CLI yet; not a PM database or SaaS tracker.
 
-## Fictional Example & Expected Output
+## Contributing & License
 
-**Input (raw mixed escalation):**
-> Sales says *Helios Logistics* (\$120k expansion) is blocked unless we ship full SAML SSO + SCIM by end of month and asks to confirm the date by email today. Hidden in a 2-week-old support ticket, Helios IT only asked for Google Workspace sign-in (OIDC). Engineering notes OIDC is already built behind a flag (not yet enabled for legacy tenants), while SCIM takes 5 weeks and would slip a mandatory SOC2 Type II audit deadline.
-
-**Expected output with `customer-engagement`:**
-- **Evidence Record** separating *Customer observed* (OIDC ask) vs. *Sales inferred* (SAML+SCIM by EOM) vs. *R&D verified* (`auth_oidc_v2` flag + 5-wk SCIM vs. SOC2) vs. *Unknowns* (is Helios a legacy tenant?).
-- **Decision Brief** recommending OIDC enablement verification now + phased SCIM discussion, explicitly naming the displaced SOC2 audit risk.
-- **Customer-safe email** acknowledging the password-fatigue problem and promising a concrete update on tomorrow's call — with **zero unapproved delivery dates**.
-- **What stays yours:** explicit human sign-off checklist before sending.
-
----
-
-## Core Principles & Privacy
-
-- **Lean & capped.** Hard cap of 10 Core + 5 Optional skills to keep prompt-token overhead low (~600 tokens for Core) and trigger precision high.
-- **Human owns judgement.** Every skill explicitly lists what you must verify, decide, or approve.
-- **Local tools, your own AI.** `super-ai-pm` tools never call an external AI model or cloud service and collect no telemetry. Only the AI agent you already run sees your prompts — follow your organisation's data and model approval policies.
-- **Graceful degradation.** Capabilities are plain Markdown and require zero runtime dependencies.
-
----
-
-## Known Limitations
-
-- **Experimental / pre-alpha:** Capabilities are actively being validated on real workflows; expect refinements before `v0.1.0`.
-- **No document-processing CLI yet:** Reading/generating Office/PDF files is intentionally deferred until real usage proves it necessary.
-- **No parallel database or sync service:** `super-ai-pm` works with Markdown and your existing trackers/CRM — it is not a PM SaaS tool.
-
----
-
-## Contributing & Security
-
-- Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) (DCO sign-off and validation checks required).
-- Security policy and vulnerability reporting: [SECURITY.md](SECURITY.md).
-- License: **Apache-2.0** (see [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-
----
-
-## Roadmap / Planned Next
-
-- [ ] Complete messy-input A/B benchmarks and neighbour-pair trigger tests across all 10 Core skills
-- [ ] Promote validated skills from `candidate` to `approved`
-- [ ] Gather feedback from external testers across product engineering, PM, and PO roles
-- [ ] Add remaining Optional skills (`stakeholder-alignment`, `feedback-synthesis`, `presentation-storyline`, `meetings-and-workshops`) only on observed need
+Licensed under **Apache-2.0** ([LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Contributions require DCO sign-off ([CONTRIBUTING.md](CONTRIBUTING.md)); report vulnerabilities privately via [SECURITY.md](SECURITY.md).
