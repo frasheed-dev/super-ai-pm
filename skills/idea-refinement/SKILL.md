@@ -39,6 +39,8 @@ Ask for what is missing; **never invent** customer evidence:
 
 ## Output
 
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+
 Keep each turn tight (**under 500 words per turn**):
 
 - **Turn 1 (Diverge):** Reframed Problem + 3 Structurally Different Options (each with core bet, observable signal, and customer question) + Prompt to converge.

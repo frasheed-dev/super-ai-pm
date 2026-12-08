@@ -13,7 +13,7 @@ Build fast, verifiable prototypes to **learn, demonstrate, and hand off** — ne
 ## When to use / when not to use
 
 - **Use** when running a throwaway spike to test a risky assumption or AI eval set, or when building a thin-slice demo prototype for customer feedback or R&D handoff.
-- **Do not use** to decide *what* problem to solve (use `idea-refinement`), to define an AI feature's eval set first (use `ai-feature-spec`), or for production hardening, CI/CD, or deployment pipelines.
+- **Do not use** to decide *what* problem to solve (use `idea-refinement` if installed), to define an AI feature's eval set first (use `ai-feature-spec`), or for production hardening, CI/CD, or deployment pipelines.
 
 ## Inputs
 
@@ -45,6 +45,8 @@ Ask for what is missing; **never invent** requirements or fake verification resu
    - Run the prototype on both happy-path and ugly/edge cases; report exact observed behaviour and any remaining failures plainly.
 
 ## Output
+
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
 1. **Working prototype** (running locally with synthetic/fictional data only)
 2. **Verification Log** (commands run, happy-path + edge-case results)

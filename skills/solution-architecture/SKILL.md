@@ -40,6 +40,8 @@ Ask for what is missing; **never invent** existing infrastructure, SLAs, through
 
 ## Output
 
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+
 Keep concise and reviewable (**under 800 words**, excluding diagram code):
 
 1. **Architecture Summary & ADR** (Decision, Rejected Options, Key Trade-Offs)

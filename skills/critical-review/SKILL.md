@@ -11,7 +11,7 @@ Expose the hidden assumptions, failure modes, and weak logic in a plan *before* 
 ## When to use / when not to use
 
 - **Use** when you have a draft PRD, decision brief, roadmap trade-off, strategy, or architecture proposal and want to pressure-test it before acting.
-- **Do not use** when you haven't explored alternatives yet (use `idea-refinement` first), when you are still separating raw customer/sales inputs (use `customer-engagement`), or when you are designing an AI evaluation set (use `ai-feature-spec`).
+- **Do not use** when you haven't explored alternatives yet (use `idea-refinement` if installed), when you are still separating raw customer/sales inputs (use `customer-engagement`), or when you are designing an AI evaluation set (use `ai-feature-spec`).
 
 ## Inputs
 
@@ -39,6 +39,8 @@ Ask for what is missing; **never invent** evidence or metrics:
    - Name at most **3 concrete, cheap tests** to run before committing full build effort.
 
 ## Output
+
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
 Keep the critique sharp and decision-ready (**under 700 words**):
 

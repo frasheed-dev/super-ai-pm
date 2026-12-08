@@ -37,6 +37,8 @@ Ask for what is missing; **never invent** revenue numbers, customer quotes, date
 
 ## Output
 
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+
 Strictly **<= 1 page (under 400 words)**:
 
 1. **BLUF / Headline** (Status + Recommendation + Explicit Ask/Deadline)

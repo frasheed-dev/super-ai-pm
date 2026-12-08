@@ -11,7 +11,7 @@ Turn competing initiatives and constraints into a clear outcome-based roadmap, e
 ## When to use / when not to use
 
 - **Use** when sequencing initiatives (Now / Next / Later), weighing roadmap trade-offs or scope cuts, planning a release, or adapting an internal roadmap into a customer-safe view.
-- **Do not use** for a single customer escalation brief (use `customer-engagement`), to red-team one specific proposal (use `critical-review`), or to explore product ideas from scratch (use `idea-refinement`).
+- **Do not use** for a single customer escalation brief (use `customer-engagement`), to red-team one specific proposal (use `critical-review`), or to explore product ideas from scratch (use `idea-refinement` if installed).
 
 ## Inputs
 
@@ -40,6 +40,8 @@ Ask for what is missing; **never invent** capacity, dates, or commitments:
    - **Customer-safe:** frames work as **problems/outcomes** in Now / Next / Later; strips unapproved dates and internal engineering milestones. *An internal target date never becomes an external commitment without explicit approval.*
 
 ## Output
+
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
 Keep concise and scannable (**under 700 words**):
 

@@ -39,6 +39,8 @@ Ask for what is missing; **never invent** CLI flags, UI labels, config keys, or 
 
 ## Output
 
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+
 Clean, publish-ready Markdown (**under 800 words** per guide unless writing a full API reference):
 
 1. **Title & 1-sentence purpose** (who this is for and what it achieves)

@@ -143,10 +143,14 @@
         {
           "id": "lenny-skills",
           "relation": "inspired"
+        },
+        {
+          "id": "konglong87-superPM",
+          "relation": "inspired"
         }
       ],
-      "modifications": "Original evaluation-first AI feature specification skill with refusal boundaries and baseline comparison",
-      "lastReviewed": "2026-12-05"
+      "modifications": "Original evaluation-first AI feature specification capability with adversarial cases, refusal boundaries, post-launch rollback, and never-invent-numbers discipline",
+      "lastReviewed": "2026-12-08"
     },
     "prototype-building": {
       "tier": "core",

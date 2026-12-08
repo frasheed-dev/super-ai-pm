@@ -41,6 +41,8 @@ Ask for what is missing; **never invent** story points, team velocity, or engine
 
 ## Output
 
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+
 Keep crisp and copy-paste ready for any tracker (**under 900 words**):
 
 1. **Epic Summary & Sequencing Order** (showing critical path and risk-first order)

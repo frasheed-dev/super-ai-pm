@@ -1,6 +1,6 @@
 ---
 name: customer-engagement
-description: Turn mixed customer requests, escalations, and account notes into a structured evidence record, a multi-audience decision brief (R&D, sales, executives), and a customer-safe update without making unapproved commitments. Use when preparing for a customer call, escalation, business review, or stakeholder alignment around a customer request.
+description: "Turn mixed customer requests, escalations, and account notes into a structured evidence record, a multi-audience decision brief (R&D, sales, executives), and a customer-safe update without making unapproved commitments. Use when preparing for a customer call, renewal escalation, business review, or customer-safe communication around a customer request."
 license: Apache-2.0
 ---
 
@@ -13,7 +13,7 @@ Turn noisy customer requests into one consistent evidence record, audience-speci
 ## When to use / when not to use
 
 - **Use** when handling a customer request, renewal escalation, executive business review, beta-programme check-in, or preparing one decision for multiple audiences (customer, sales/CS, R&D, executives).
-- **Do not use** to stress-test a strategy or PRD (use `critical-review`), to re-sequence a full quarterly roadmap (use `roadmap-and-release-planning`), or to explore product alternatives from scratch (use `idea-refinement`).
+- **Do not use** to stress-test a strategy or PRD (use `critical-review`), to re-sequence a full quarterly roadmap (use `roadmap-and-release-planning`), or to explore product alternatives from scratch (use `idea-refinement` if installed).
 
 ## Inputs
 
@@ -47,6 +47,8 @@ If R&D has not verified feasibility yet, explicitly record that under **Unknowns
      - *Customer-safe update / call agenda:* acknowledges the observed problem, states concrete next steps and dates *only* for approved actions, and avoids unapproved delivery dates.
 
 ## Output
+
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
 Keep the entire response under **1.5 pages (~600 words)** unless the user asks for full email drafts:
 

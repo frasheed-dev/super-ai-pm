@@ -41,6 +41,8 @@ Ask for what is missing; **never invent** performance targets, legal standards, 
 
 ## Output
 
+Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+
 Keep tight, structured, and reviewable (**under 900 words** for a feature SRS):
 
 1. **Goal, Scope & Explicit Non-Goals**
