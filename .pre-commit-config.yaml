@@ -5,6 +5,11 @@ repos:
       - id: gitleaks
   - repo: local
     hooks:
+      - id: no-private-paths
+        name: Block private workspace paths (.docs, DEV_DASHBOARD, *.local.md)
+        entry: python scripts/check_private_paths.py
+        language: system
+        pass_filenames: false
       - id: super-pm-validate
         name: Validate super-pm skills and registry
         entry: uv run python scripts/validate.py

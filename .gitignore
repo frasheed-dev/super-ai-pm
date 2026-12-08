@@ -14,6 +14,8 @@ build/
 *.egg-info/
 
 # Private/local notes (never commit)
+.docs/
+DEV_DASHBOARD*.md
 *.local.md
 .env
 .env.*
