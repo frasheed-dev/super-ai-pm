@@ -1,6 +1,6 @@
 ---
 name: roadmap-and-release-planning
-description: Build or revise outcome-based roadmaps (Now/Next/Later), lightweight prioritisation trade-offs, release plans, and audience-specific or customer-safe roadmap views. Use when sequencing initiatives, handling scope trade-offs, or preparing roadmap updates for R&D, executives, or customers.
+description: "Plan next quarter or next year, decide what to do next when competing initiatives exceed engineering capacity, cut or defer scope, build a release plan, or decide what you can safely tell customers, sales, or a user conference without leaking unapproved dates. Produces Now/Next/Later outcome roadmaps, explicit trade-offs, and customer-facing plans. Do not use for a single customer escalation (use customer-engagement) or to red-team one specific proposal (use critical-review)."
 license: Apache-2.0
 ---
 

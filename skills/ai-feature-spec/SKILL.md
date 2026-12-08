@@ -46,7 +46,7 @@ Ask for what is missing; **never invent** accuracy metrics, latency SLAs, or rea
 
 ## Output
 
-Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+Present the complete spec inline in chat by default. Do not create, write, or save any files unless the user explicitly asks you to save a file — and even then, confirm the file path and whether to overwrite first.
 
 Keep the spec tight and testable (**under 800 words**):
 
