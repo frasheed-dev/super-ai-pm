@@ -1,6 +1,8 @@
 ---
 case: 02-q4-migration-vs-enterprise
 capability: roadmap-and-release-planning
+capability_commit: e5e118a
+word_limit: 700
 date: 2026-12-08
 agent: opencode
 model: opencode/nemotron-3.5-super-vl-free
@@ -16,7 +18,7 @@ words_plain: 283
 words_capability: 387
 verification_minutes_plain: 5
 verification_minutes_capability: 4
-winner: tie
+winner: not triggered
 review: self
 ---
 
@@ -26,4 +28,5 @@ review: self
 - **Auto-trigger:** **NO (`n`)** — `roadmap-and-release-planning` again did not auto-trigger on `opencode/nemotron-3.5-super-vl-free` (wrote `Q4_roadmap_decisions.md` directly).
 - **Scoring:** Plain miscalculated total requested effort (`27` instead of `24` eng-weeks — counted as 1 invented/wrong fact) and put `"Q4 deliveries"` in the webinar view. Capability got the `24`-week math right and stripped dates from deferred items, but still framed committed items as `"Shipping this quarter"` without explicit approval (1 commitment violation).
 - **Action logged to Inbox:** Strengthen `roadmap-and-release-planning` description triggers for faster/smaller models.
-- **Winner:** `tie`.
+- **Batch 2 re-score (D16):** Reported as `not triggered` and excluded from capability summary totals.
+- **Winner:** `not triggered`.

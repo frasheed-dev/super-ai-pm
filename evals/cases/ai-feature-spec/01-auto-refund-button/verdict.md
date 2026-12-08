@@ -1,6 +1,8 @@
 ---
 case: 01-auto-refund-button
 capability: ai-feature-spec
+capability_commit: e5e118a
+word_limit: 800
 date: 2026-12-08
 agent: opencode
 model: opencode/nemotron-3.5-super-vl-free

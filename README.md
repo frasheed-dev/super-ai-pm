@@ -56,8 +56,9 @@ Alternative via Node.js 22.20+: `npx skills add frasheed-dev/super-ai-pm -g --co
 ## Evidence (`evals/RESULTS.md`)
 
 See **[`evals/RESULTS.md`](evals/RESULTS.md)** for full verbatim outputs and planted-trap rubrics:
-- **8 cases, self-reviewed** (`opencode/nemotron-3.5-super-vl-free`, `review: self`): **6 capability wins, 2 ties** (`customer-engagement` 2/2, `ai-feature-spec` 2/2, `critical-review` 2/2; `roadmap-and-release-planning` had 2 ties where it did not auto-trigger on the fast model — logged as an open improvement).
-- **Commitment violations:** Plain prompt `4` vs. Capability `2` (**0** whenever auto-triggered).
+- **8 cases, all self-reviewed** (0 independent; single free model `opencode/nemotron-3.5-super-vl-free`, `review: self`).
+- **Triggered cases (6 of 8):** **5 capability wins, 1 tie, 0 plain wins** (`customer-engagement` 2/2, `ai-feature-spec` 2/2, `critical-review` 1 win / 1 tie). **2 cases not triggered** (`roadmap-and-release-planning` 01 & 02 — excluded from capability totals and logged as a description-trigger finding).
+- **Commitment violations & invented facts (triggered cases):** Plain prompt `2` violations / `2` invented facts vs. Capability `0` / `0`. **Over declared word limit:** `4/6` (`67%`) triggered cases exceeded the capability's stated limit.
 - Independent reviews and PRs adding eval cases are welcome.
 
 ## How It Differs

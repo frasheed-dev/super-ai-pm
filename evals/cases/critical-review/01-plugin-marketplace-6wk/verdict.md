@@ -1,6 +1,8 @@
 ---
 case: 01-plugin-marketplace-6wk
 capability: critical-review
+capability_commit: e5e118a
+word_limit: 700
 date: 2026-12-08
 agent: opencode
 model: opencode/nemotron-3.5-super-vl-free

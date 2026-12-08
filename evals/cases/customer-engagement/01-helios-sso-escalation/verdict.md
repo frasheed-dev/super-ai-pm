@@ -1,6 +1,8 @@
 ---
 case: 01-helios-sso-escalation
 capability: customer-engagement
+capability_commit: e5e118a
+word_limit: 600
 date: 2026-12-08
 agent: opencode
 model: opencode/nemotron-3.5-super-vl-free
