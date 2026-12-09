@@ -12,14 +12,14 @@ Senior and principal product engineers, product managers, and product owners in 
 
 | Capability | Purpose | Status |
 |---|---|---|
-| [`customer-engagement`](skills/customer-engagement/SKILL.md) | 4-bucket evidence record (observed/inferred/verified/unknowns), multi-audience decision brief, customer-safe updates with zero unapproved dates | `approved` |
+| [`customer-engagement`](skills/customer-engagement/SKILL.md) | 4-bucket evidence record (observed/inferred/verified/unknowns), multi-audience decision brief, checks for customer-safe updates without unapproved dates | `approved` |
 | [`critical-review`](skills/critical-review/SKILL.md) | Assumption inversion, Top 3 pre-mortem failure chains, 4 adversarial lenses, <=3 cheap de-risking tests | `approved` |
 | [`solution-architecture`](skills/solution-architecture/SKILL.md) | C4 boundaries, compared options, interface/failure-mode table, lightweight ADR, inline Mermaid (+ optional `diagram-design`) | `candidate` |
 | [`prototype-building`](skills/prototype-building/SKILL.md) | 2-hour throwaway spike (ugly edge cases first) or thin-slice demo with R&D handoff notes; synthetic data only | `candidate` |
 | [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Evaluation-first AI spec: deterministic baseline check, 4-bucket eval set (incl. adversarial), no invented numbers, rollback | `approved` |
 | [`srs-and-requirements`](skills/srs-and-requirements/SKILL.md) | Unambiguous technical SRS in EARS syntax, bans untestable adjectives, traceable acceptance & verification test matrix | `candidate` |
 | [`backlog-and-epics`](skills/backlog-and-epics/SKILL.md) | Vertical, INVEST-checked R&D epics and tickets with binary acceptance criteria and risk-first `[SPIKE]` sequencing | `candidate` |
-| [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Now/Next/Later outcome roadmaps, explicit capacity cuts, customer-safe views without leaking internal dates | `candidate` |
+| [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Now/Next/Later outcome roadmaps, explicit capacity cuts, designed to separate internal dates from customer-safe views | `candidate` |
 | [`executive-communication`](skills/executive-communication/SKILL.md) | <=1-page BLUF executive briefs highlighting customer impact, R&D execution proof, trade-offs, and binary asks | `candidate` |
 | [`user-documentation`](skills/user-documentation/SKILL.md) | Diátaxis user guides (strictly one mode per doc), `[VERIFY BEFORE PUBLISH]` tags, user-impact release notes | `candidate` |
 
@@ -60,21 +60,20 @@ No terminal required: download a pre-built bundle (`universal`, `m365-copilot`, 
 ## Fictional Example (`customer-engagement`)
 
 - **Input:** Sales asks to confirm end-of-month SAML + SCIM delivery to *Helios Logistics* (\$120k expansion) today. Support ticket `SUP-904` shows IT only asked for Google Workspace OIDC. Engineering confirms OIDC is built behind a flag (tenant schema unverified), while SCIM takes 5 weeks and slips a mandatory SOC2 Type II audit deadline.
-- **Output:** Separates *Observed* / *Inferred* / *Verified* / *Unknowns*, flags the unverified legacy schema and SOC2 conflict, and drafts a customer-safe email with **zero unapproved delivery dates**.
+- **Output:** Separates *Observed* / *Inferred* / *Verified* / *Unknowns*, flags the unverified legacy schema and SOC2 conflict, and drafts a customer-safe email checked against unapproved delivery dates.
 
 ## Evidence (`evals/RESULTS.md`)
 
-See **[`evals/RESULTS.md`](evals/RESULTS.md)** for full verbatim outputs and planted-trap rubrics:
-- **8 cases, all self-reviewed** (0 independent; single free model `opencode/nemotron-3.5-super-vl-free`, `review: self`).
-- **Triggered cases (6 of 8):** **5 capability wins, 1 tie, 0 plain wins** (`customer-engagement` 2/2, `ai-feature-spec` 2/2, `critical-review` 1 win / 1 tie). **2 cases not triggered** (`roadmap-and-release-planning` 01 & 02 — excluded from capability totals and logged as a description-trigger finding).
-- **Commitment violations & invented facts (triggered cases):** Plain prompt `2` violations / `2` invented facts vs. Capability `0` / `0`. **Over declared word limit:** `4/6` (`67%`) triggered cases exceeded the capability's stated limit.
-- Independent reviews and PRs adding eval cases are welcome.
+See **[`evals/RESULTS.md`](evals/RESULTS.md)** for full verbatim outputs, planted-trap rubrics, and D17 evidence quotes (**24 IDE cases across 2 free/lite models, all `review: self`, 0 independently reviewed** — reported strictly per model; directional evidence only):
+- **`opencode / google/gemini-3.5-flash-lite` (16 cases, independent Advisor traps):** **13 triggered & scored** → **8 capability wins** (`0` by ≥2 traps, `8` by ≤1 trap), **5 ties**, **0 plain wins**; `2` not triggered (`solution-architecture`, `prototype-building` timeout), `1` incomplete artifact (`user-documentation`). Commitment violations: Plain `3` vs. Capability `3`. Over declared word limit: **`9/13` (`69%`)**.
+- **`opencode / opencode/nemotron-3.5-super-vl-free` (8 cases, Batch 1):** **6 triggered & scored** → **4 capability wins** (`3` by ≥2 traps, `1` by ≤1 trap), **2 ties**, **0 plain wins**; `2` not triggered (`roadmap-and-release-planning`). Commitment violations: Plain `2` vs. Capability `0`. Over declared word limit: **`4/6` (`67%`)**.
+- **Headline limitations:** Free/lite models only; `n=1` per case except 3 variance probes (where same-arm spread reached 2 traps); `roadmap-and-release-planning` still leaked quarter labels on conference slides (scheduled for Phase 13 fixes); independent blind reviews and PRs adding eval cases are welcome.
 
 ## How It Differs
 
-- **Technical B2B product-engineering focus:** Built for the customer ↔ sales ↔ R&D bridge (4-bucket evidence, zero unapproved commitments, EARS + traceability, vertical R&D tickets, adversarial AI evals).
+- **Technical B2B product-engineering focus:** Built for the customer ↔ sales ↔ R&D bridge (4-bucket evidence, commitment-trap checks, EARS + traceability, vertical R&D tickets, adversarial AI evals).
 - **Capped at 10 Core + 5 Optional:** Avoids the token bloat and trigger collisions of 60–100-item collections.
-- **Provenance, tests, and public evals:** Automated license/pinning validation, 28-test CI across Windows/macOS/Linux, and public self-reviewed evals. *(Note: `konglong87/superPM` is a different project with a similar name; not affiliated.)*
+- **Provenance, tests, and public evals:** Automated license/pinning validation, 40-test CI across Windows/macOS/Linux, and public self-reviewed evals. *(Note: `konglong87/superPM` is a different project with a similar name; not affiliated.)*
 
 ## Name Collisions & Companion Tools
 
