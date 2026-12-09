@@ -19,7 +19,7 @@
 3. Copy and paste `bootstrap-prompt.txt` (one short paragraph), then paste your messy notes and request below it.
 4. *Note:* Each new plain chat starts blank, so re-attach the playbook + paste `bootstrap-prompt.txt` (~15 seconds) when starting a fresh chat.
 
-### Path 2 — Persistent Workspace / Skill (Zero Repeat Work Per Chat)
+### Path 2 — Persistent Workspace (Zero Repeat Work Per Chat)
 - **Claude Projects / ChatGPT Projects & Custom GPTs:** Paste `stub-instructions.txt` (under 1,500 chars) into the workspace instructions field and attach `ai-pm-playbook-<pack>.md` as persistent knowledge once.
 - **Claude native Skills:** Use the `claude/` bundle ZIPs (`Customize > Skills > Upload a skill`; requires Code Execution enabled).
 - **Google Gemini Skills:** Use the `gemini/` folder (`Customize > Skills`; paste `name.txt`, `description.txt`, `instructions.md`).

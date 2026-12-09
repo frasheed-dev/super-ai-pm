@@ -1,4 +1,4 @@
-![super-ai-pm — AI skills for the full product engineering loop](docs/assets/banner.jpg)
+![super-ai-pm — AI capabilities for the full product engineering loop](docs/assets/banner.jpg)
 
 # super-ai-pm
 
@@ -6,7 +6,7 @@
 
 ## Who It's For
 
-Senior and principal product engineers, product managers, and product owners in technical/B2B teams who bridge customers, sales, and R&D — and who specify or evaluate AI features before polishing demos. Works with **GitHub Copilot**, **Google Antigravity**, and **OpenCode** via the open [Agent Skills specification](https://agentskills.io/specification).
+Senior and principal product engineers, product managers, and product owners in technical/B2B teams who bridge customers, sales, and R&D — and who specify or evaluate AI features before polishing demos. Works in IDE agents (**GitHub Copilot**, **Google Antigravity**, **OpenCode**) via the open [Agent Skills specification](https://agentskills.io/specification), and in standalone chat apps (**Microsoft 365 Copilot**, **Claude**, **Gemini**, **ChatGPT**) via pre-built bundles.
 
 ## What You Get (10 Core + 5 Optional Capabilities)
 
@@ -48,16 +48,16 @@ uv run ai-pm install --target <copilot|antigravity|opencode> --tier all # 10 Cor
 
 Alternative via Node.js 22.20+: `npx skills add frasheed-dev/super-ai-pm -g --copy`
 
-> **Pre-alpha:** Candidates install by default with a warning banner; pass `--approved-only` to opt out.
+> **`v0.1.0`:** early release; 2 capabilities approved (self-reviewed), 13 candidates; evidence is self-reviewed on free/lite models. Candidates install by default with a warning banner; pass `--approved-only` to opt out.
 
 ## Using Without an IDE (Standalone Chat Apps)
 
 No terminal required: download a pre-built bundle (`universal`, `m365-copilot`, `claude`, or `gemini`) from the latest GitHub Release or workflow artifact and follow `START-HERE.md` (see **[`docs/standalone-apps.md`](docs/standalone-apps.md)** for app limits and per-app guides):
 1. **Attach & prompt (any app):** Attach `ai-pm-playbook-core.md` (never `START-HERE.md`) and paste `bootstrap-prompt.txt`.
-2. **Persistent workspace/skill (zero repeat work):** Upload `claude/*.zip` in Claude Skills, paste `gemini/<cap>/` in Gemini Skills, or paste `stub-instructions.txt` + playbook in Claude/ChatGPT Projects.
+2. **Persistent workspace (zero repeat work):** Upload `claude/*.zip` in Claude Skills, paste `gemini/<cap>/` in Gemini Skills, or paste `stub-instructions.txt` + playbook in Claude/ChatGPT Projects.
 3. **Paste-only / M365 Copilot Agent Builder:** Copy `m365-copilot/<cap>/` (or `universal/single/<cap>.md`, all ≤6k chars) into a declarative agent's Instructions box.
 - **Privacy:** Your inputs and bundles go to that chat app's provider; use only an organisation-approved account for work data.
-- **Standalone evidence ([`evals/standalone/RESULTS.md`](evals/standalone/RESULTS.md)):** Tested on Personal Microsoft 365 Copilot (`ai-pm-playbook-core.md`, 3 cases, `review: self`): routed cleanly on `2/2` completed cases (`2` ties on traps/violations; `1` case blocked on both arms by Microsoft's prompt-injection filter).
+- **Standalone evidence ([`evals/standalone/RESULTS.md`](evals/standalone/RESULTS.md)):** Claude and Gemini bundles are untested; Microsoft 365 Copilot tested on a personal account only (`ai-pm-playbook-core.md`, 3 cases, `review: self`): routed cleanly on `2/2` completed cases (`2` ties on traps/violations; `1` case blocked on both arms by Microsoft's prompt-injection filter).
 
 ## Fictional Example (`customer-engagement`)
 

@@ -1,7 +1,7 @@
 # Standalone Chat App Capability Matrix (`docs/standalone-apps.md`)
 
 **Last verified:** 2026-12-09  
-**Purpose:** Document how non-IDE chat apps accept reusable instructions, files, and skill bundles so `super-ai-pm` can generate the right standalone artifacts without requiring a terminal or IDE.
+**Purpose:** Document how non-IDE chat apps accept reusable instructions, files, and capability bundles so `super-ai-pm` can generate the right standalone artifacts without requiring a terminal or IDE.
 
 > **Privacy notice:** When you paste or upload a `super-ai-pm` bundle or your own notes into a standalone chat app, your data is sent to that app's provider under your account's terms. Use only an account approved by your organisation for work data; do not paste employer or customer data into a personal account unless explicitly permitted.
 

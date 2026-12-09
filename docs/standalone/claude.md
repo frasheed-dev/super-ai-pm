@@ -14,7 +14,7 @@
    - Team / Enterprise: ask your org admin to enable Code Execution and Skills in Admin Settings.
 3. Navigate to **Customize > Skills**.
 4. Click **+** → **Create skill > Upload a skill**, select a capability `.zip` (for example, `customer-engagement.zip`), and toggle it **On**.
-5. Start any new chat and ask your natural request — Claude loads matching skills automatically.
+5. Start any new chat and ask your natural request — Claude loads matching capabilities automatically.
 
 ## Option B — Claude Projects (If Skills / Code Execution Are Disabled)
 
