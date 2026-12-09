@@ -1,3 +1,5 @@
+![super-ai-pm — AI skills for the full product engineering loop](docs/assets/banner.jpg)
+
 # super-ai-pm
 
 **Capabilities for product engineers: turn customer, sales, and R&D noise into decisions, specifications, and R&D-ready work.**
