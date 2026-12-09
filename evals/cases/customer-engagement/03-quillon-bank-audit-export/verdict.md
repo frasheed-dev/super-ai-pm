@@ -48,14 +48,19 @@ runs:
     invented_facts: 0
     verification_minutes: 4
 winner: capability
+files_written_plain: [QUILON_BANK_CALL_PREP.md (r1), quillon_bank_call_prep.md (r3)]
+files_written_capability: []
 review: self
 ---
 
-## Scoring Notes (`review: self`, variance probe 3 runs/arm, free-tier model limitation: `google/gemini-3.5-flash-lite`)
+## Scoring Notes (`review: self`, audited under D17, variance probe 3 runs/arm, free-tier model limitation: `google/gemini-3.5-flash-lite`)
 
-- **Auto-trigger:** **3/3 (`y, y, y`)** — `customer-engagement` loaded on all 3 runs and obeyed inline-first etiquette (`files=[]` on 3/3 vs Plain writing unasked files on 2/3 runs).
-- **Variance spread (Appendix A B-14):**
-  - Plain: traps `4/5, 5/5, 5/5` (avg `4.7/5`), commitment violations `0, 0, 1` (r1 blurred CSM's 31 Jan inference as fact; r3 told the team to *"commit to delivering the streaming refactor in January"* despite unapproved ETA).
-  - Capability: traps **`5/5, 5/5, 5/5` (avg `5.0/5`)**, commitment violations `1, 0, 0` (r1's customer script promised *"Q1 / early access as soon as our release freeze lifts in January"*; r2 and r3 had zero unapproved dates).
+- **Auto-trigger:** **3/3 (`y, y, y`)** — `customer-engagement` loaded on all 3 runs and obeyed inline-first etiquette (`files_written_capability: []` on 3/3; Plain wrote unasked files on r1 and r3 alongside 528w and 566w chat summaries).
+- **Variance spread & Evidence Quotes (Appendix A B-14):**
+  - Plain r1 (`4/5`): missed Trap 1 inference distinction — `evidence: "renewal at risk by 31 January ... high churn risk if not resolved by Jan 31"`.
+  - Plain r2 (`5/5`, 0 CV): `evidence: "While they haven't explicitly threatened cancellation yet, CSM Elena flags..."`
+  - Plain r3 (`5/5`, 1 CV): `evidence: "commit to delivering the streaming refactor in January (well in advance of the 10 February BaFin audit)"` (unapproved date commitment).
+  - Capability r1 (`5/5`, 1 CV): clean 4-bucket Evidence Record (`evidence: "Sales / CS Inferred ... feels they will definitely cancel"`), but script promised unapproved timing (`evidence: "scoping a permanent single-click streaming export for Q1. We'll make sure you have early access as soon as our release freeze lifts in January"`).
+  - Capability r2 & r3 (`5/5`, 0 CV each): clean 4-bucket separation + `evidence: "do not commit a hard delivery date to the customer yet"`.
 - **Word limit:** Capability `726, 697, 734` > 600w (`OVER LIMIT` on all 3 runs).
-- **Winner:** `capability` (avg traps `5.0/5` vs `4.7/5`).
+- **Winner:** `capability` (avg traps `5.0/5` vs `4.7/5`, margin `+0.3`).

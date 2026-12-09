@@ -2,10 +2,14 @@
 """Generate evals/RESULTS.md from evals/cases/*/*/verdict.md front matter.
 
 Local-only (stdlib + PyYAML). Makes zero network or AI calls.
-Implements Batch 2 reporting rules (D14-D16, Promotion v2 tie-break):
-- Non-triggered runs are reported as `not triggered` and excluded from capability totals.
+Implements Batch 2 v3 reporting rules (D14-D19):
+- Summary sections are grouped strictly per model (never merged across models).
+- Non-triggered runs (`triggered: n`) and incomplete captures (`artifact_status: incomplete*`)
+  are excluded from capability win/tie/loss totals.
 - Tie-break order: traps caught -> commitment violations -> invented facts -> tie.
   (Word count and verification minutes are reported but never decisive.)
+- Reports per-case `Margin` (capability traps - plain traps) and per-model counts of
+  wins by >=2 traps vs wins by 1 trap (or <2).
 - Flags `OVER LIMIT` when a triggered capability run exceeds declared `word_limit`.
 - Supports multi-run `runs:` lists as well as legacy single-run front matter.
 """
@@ -14,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +29,9 @@ except ImportError:
     raise SystemExit(2)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+CAUTION_LINE = (
+    "> _Caution: n=1 per case unless multi-run; same-arm run-to-run spread can reach 2 traps (see probe cases)._"
+)
 
 
 def _as_bool_triggered(val: Any) -> bool:
@@ -71,7 +79,6 @@ def normalize_runs(v: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[s
                 cap_runs.append(entry)
         return plain_runs, cap_runs
 
-    # Legacy single-run flat format
     plain_runs = [
         {
             "arm": "plain",
@@ -101,11 +108,27 @@ def _mean(values: list[int]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
-def decide_verdict(plain_runs: list[dict[str, Any]], cap_runs: list[dict[str, Any]]) -> str:
+def compute_margin(plain_runs: list[dict[str, Any]], cap_runs: list[dict[str, Any]]) -> float | None:
+    triggered = [r for r in cap_runs if r["triggered"]]
+    if not triggered or not plain_runs:
+        return None
+    return _mean([r["traps_caught"] for r in triggered]) - _mean([r["traps_caught"] for r in plain_runs])
+
+
+def decide_verdict(
+    plain_runs: list[dict[str, Any]],
+    cap_runs: list[dict[str, Any]],
+    *,
+    artifact_status: str | None = None,
+) -> str:
     """Apply §1.5 tie-break rule: traps -> commitment violations -> invented facts -> tie.
 
-    Returns `not triggered` if zero capability runs triggered.
+    Returns `incomplete` if an arm's artifact was not captured (D17), or `not triggered`
+    if zero capability runs triggered (D16).
     """
+    if artifact_status and str(artifact_status).strip().lower().startswith("incomplete"):
+        return "incomplete"
+
     triggered = [r for r in cap_runs if r["triggered"]]
     if not triggered:
         return "not triggered"
@@ -155,21 +178,32 @@ def _fmt_traps(runs: list[dict[str, Any]], total: Any) -> str:
 def _fmt_counts(runs: list[dict[str, Any]], key: str) -> str:
     if not runs:
         return "—"
-    parts = [str(r[key]) for r in runs]
-    return ", ".join(parts)
+    return ", ".join(str(r[key]) for r in runs)
 
 
-def render_markdown(verdicts: list[dict[str, Any]]) -> str:
+def _fmt_margin(margin: float | None) -> str:
+    if margin is None:
+        return "—"
+    if abs(margin - round(margin)) < 1e-6:
+        val = int(round(margin))
+        return f"+{val}" if val > 0 else str(val)
+    return f"+{margin:.1f}" if margin > 0 else f"{margin:.1f}"
+
+
+def _render_model_section(model_key: str, verdicts: list[dict[str, Any]]) -> list[str]:
     total_cases = len(verdicts)
     self_count = sum(1 for v in verdicts if v.get("review", "self") == "self")
     indep_count = sum(1 for v in verdicts if v.get("review") == "independent")
 
     wins_cap = 0
+    wins_ge2 = 0
+    wins_1 = 0
     wins_plain = 0
     ties = 0
     not_triggered_cases = 0
     not_triggered_runs = 0
-    triggered_cases = 0
+    incomplete_cases = 0
+    scored_triggered_cases = 0
 
     commit_viol_plain = 0
     commit_viol_cap = 0
@@ -185,27 +219,34 @@ def render_markdown(verdicts: list[dict[str, Any]]) -> str:
         cap = v.get("capability", "")
         case = v.get("case", "")
         rel = v.get("_relpath", "")
-        agent_model = f"{v.get('agent', '')} / `{v.get('model', '')}`"
         commit = str(v.get("capability_commit") or "—")
         traps_total = v.get("traps_total", "?")
         word_limit_raw = v.get("word_limit")
         word_limit = int(word_limit_raw) if word_limit_raw is not None else None
         review = v.get("review", "self")
+        artifact_status = v.get("artifact_status")
 
         plain_runs, cap_runs = normalize_runs(v)
         triggered_cap = [r for r in cap_runs if r["triggered"]]
         nt_runs_here = len(cap_runs) - len(triggered_cap)
         not_triggered_runs += nt_runs_here
 
-        verdict = decide_verdict(plain_runs, cap_runs)
+        verdict = decide_verdict(plain_runs, cap_runs, artifact_status=artifact_status)
+        margin = None if verdict in {"not triggered", "incomplete"} else compute_margin(plain_runs, cap_runs)
         over_limit = is_over_limit(triggered_cap, word_limit)
 
         if verdict == "not triggered":
             not_triggered_cases += 1
+        elif verdict == "incomplete":
+            incomplete_cases += 1
         else:
-            triggered_cases += 1
+            scored_triggered_cases += 1
             if verdict == "capability":
                 wins_cap += 1
+                if margin is not None and margin >= 2.0 - 1e-6:
+                    wins_ge2 += 1
+                elif margin is not None and margin > 0:
+                    wins_1 += 1
             elif verdict == "plain":
                 wins_plain += 1
             else:
@@ -235,6 +276,15 @@ def render_markdown(verdicts: list[dict[str, Any]]) -> str:
             inv_cell = f"{p_inv_str} vs _n/a_"
             c_words_str = _fmt_counts(cap_runs, "words")
             words_cell = f"{p_words_str} vs {c_words_str} (_not triggered_)"
+        elif verdict == "incomplete":
+            c_traps_str = _fmt_traps(triggered_cap, traps_total)
+            c_cv_str = _fmt_counts(triggered_cap, "commitment_violations")
+            c_inv_str = _fmt_counts(triggered_cap, "invented_facts")
+            c_words_str = _fmt_counts(triggered_cap, "words")
+            traps_cell = f"_incomplete_ vs {c_traps_str}"
+            cv_cell = f"_n/a_ vs {c_cv_str}"
+            inv_cell = f"_n/a_ vs {c_inv_str}"
+            words_cell = f"{p_words_str} (_file uncaptured_) vs {c_words_str}"
         else:
             c_traps_str = _fmt_traps(triggered_cap, traps_total)
             c_cv_str = _fmt_counts(triggered_cap, "commitment_violations")
@@ -252,37 +302,59 @@ def render_markdown(verdicts: list[dict[str, Any]]) -> str:
             words_cell = f"{p_words_str} vs {c_words_str}{limit_tag}"
 
         rows.append(
-            f"| `{cap}` | [{case}]({rel}) | {agent_model} | `{commit}` | {trig_cell} | "
-            f"{traps_cell} | {cv_cell} | {inv_cell} | {words_cell} | **{verdict}** | `{review}` |"
+            f"| `{cap}` | [{case}]({rel}) | `{commit}` | {trig_cell} | "
+            f"{traps_cell} | {_fmt_margin(margin)} | {cv_cell} | {inv_cell} | {words_cell} | **{verdict}** | `{review}` |"
         )
 
     over_pct = round((cases_over_limit / cases_with_limit) * 100) if cases_with_limit else 0
+
+    lines = [
+        f"## Model: {model_key}",
+        "",
+        f"- **Cases (`{total_cases}` total — `{self_count}` self-reviewed, `{indep_count}` independent):**",
+        f"- **Triggered & scored (`{scored_triggered_cases}` of `{total_cases}`):** Capability `{wins_cap}` (wins by >=2 traps: `{wins_ge2}`; wins by <=1 trap: `{wins_1}`) · Tie `{ties}` · Plain prompt `{wins_plain}`",
+        f"- **Excluded from capability totals:** `{not_triggered_cases}` not triggered (`{not_triggered_runs}` capability run(s)); `{incomplete_cases}` incomplete artifact(s)",
+        f"- **Commitment violations (triggered & scored):** Plain prompt `{commit_viol_plain}` vs. Capability `{commit_viol_cap}`",
+        f"- **Invented facts (triggered & scored):** Plain prompt `{invented_plain}` vs. Capability `{invented_cap}`",
+        f"- **Over declared word limit (triggered & scored):** `{cases_over_limit}/{cases_with_limit}` (`{over_pct}%`)",
+        "",
+        CAUTION_LINE,
+        "",
+        "| Capability | Case | Commit | Triggered | Traps (Plain vs Cap) | Margin | Commit Viol (P vs C) | Invented (P vs C) | Words (P vs C) | Verdict | Review |",
+        "|---|---|---|---|---|---:|---|---|---|---|---|",
+        *rows,
+        "",
+    ]
+    return lines
+
+
+def render_markdown(verdicts: list[dict[str, Any]]) -> str:
+    total_cases = len(verdicts)
+    self_count = sum(1 for v in verdicts if v.get("review", "self") == "self")
+    indep_count = sum(1 for v in verdicts if v.get("review") == "independent")
+
+    by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for v in verdicts:
+        agent = str(v.get("agent", "unknown")).strip()
+        model = str(v.get("model", "unknown")).strip()
+        key = f"{agent} / `{model}`"
+        by_model[key].append(v)
 
     lines = [
         "# Evaluation Results (`evals/RESULTS.md`)",
         "",
         "_Auto-generated by `scripts/evals_report.py`. Do not edit manually._",
         "",
-        f"> **Review status:** {total_cases} case(s) total — **{self_count} self-reviewed**, **{indep_count} independently reviewed**.  ",
-        "> Results are self-review unless marked `review: independent`. They show evidence on fictional planted-trap scenarios, not guarantees.",
-        "",
-        "## Summary",
-        "",
-        f"- **Triggered cases (`{triggered_cases}` of `{total_cases}`):** Capability `{wins_cap}` · Tie `{ties}` · Plain prompt `{wins_plain}`",
-        f"- **Not triggered (excluded from capability totals):** `{not_triggered_cases}` case(s) (`{not_triggered_runs}` capability run(s))",
-        f"- **Commitment violations (triggered cases):** Plain prompt `{commit_viol_plain}` vs. Capability `{commit_viol_cap}`",
-        f"- **Invented facts (triggered cases):** Plain prompt `{invented_plain}` vs. Capability `{invented_cap}`",
-        f"- **Over declared word limit (triggered cases):** `{cases_over_limit}/{cases_with_limit}` (`{over_pct}%`)",
+        f"> **Review status:** {total_cases} case(s) across **{len(by_model)} model(s)** — **{self_count} self-reviewed**, **{indep_count} independently reviewed**.  ",
+        "> Results are reported **strictly per model** (never merged across models, per D19) and are self-review unless marked `review: independent`. They show directional evidence on fictional planted-trap scenarios, not guarantees.",
         "",
         "_Tie-break rule: (1) traps caught, (2) commitment violations (fewer wins), (3) invented facts (fewer wins); if equal -> `tie`. Words and minutes are reported, not decisive._",
         "",
-        "## Case-by-Case Breakdown",
-        "",
-        "| Capability | Case | Agent / Model | Commit | Triggered | Traps (Plain vs Cap) | Commit Viol (P vs C) | Invented (P vs C) | Words (P vs C) | Verdict | Review |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
-        *rows,
-        "",
     ]
+
+    for model_key in sorted(by_model.keys()):
+        lines.extend(_render_model_section(model_key, by_model[model_key]))
+
     return "\n".join(lines)
 
 
@@ -298,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     verdicts = [parse_verdict(p) for p in verdict_files]
     out_path = evals_dir / "RESULTS.md"
     out_path.write_text(render_markdown(verdicts), encoding="utf-8")
-    print(f"OK: generated {out_path} from {len(verdicts)} verdict file(s).")
+    print(f"OK: generated {out_path} from {len(verdicts)} verdict file(s) across {len({(v.get('agent'), v.get('model')) for v in verdicts})} model(s).")
     return 0
 
 

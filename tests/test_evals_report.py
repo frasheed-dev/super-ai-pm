@@ -1,4 +1,4 @@
-"""Unit tests for scripts/evals_report.py (Batch 2 reporting rules)."""
+"""Unit tests for scripts/evals_report.py (Batch 2 v3 reporting rules, D14-D19)."""
 
 from __future__ import annotations
 
@@ -16,27 +16,32 @@ def _v2_case(
     *,
     case: str = "01-sample",
     capability: str = "customer-engagement",
+    model: str = "test-model-a",
     traps_total: int = 4,
     word_limit: int | None = 600,
     runs: list[dict],
     review: str = "self",
+    artifact_status: str | None = None,
 ) -> dict:
-    return {
+    d = {
         "case": case,
         "capability": capability,
         "capability_commit": "abc1234",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "agent": "test-agent",
-        "model": "test-model",
+        "model": model,
         "traps_total": traps_total,
         "word_limit": word_limit,
         "runs": runs,
         "review": review,
         "_relpath": f"cases/{capability}/{case}/verdict.md",
     }
+    if artifact_status:
+        d["artifact_status"] = artifact_status
+    return d
 
 
-def test_not_triggered_excluded_from_capability_totals() -> None:
+def test_not_triggered_and_incomplete_excluded_from_capability_totals() -> None:
     verdicts = [
         _v2_case(
             case="01-triggered",
@@ -53,32 +58,78 @@ def test_not_triggered_excluded_from_capability_totals() -> None:
                 {"arm": "capability", "triggered": "n", "words": 900, "traps_caught": 3, "commitment_violations": 2, "invented_facts": 1},
             ],
         ),
+        _v2_case(
+            case="03-incomplete-file",
+            capability="user-documentation",
+            artifact_status="incomplete_plain_file",
+            runs=[
+                {"arm": "plain", "words": 69, "traps_caught": 2, "commitment_violations": 0, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 534, "traps_caught": 3, "commitment_violations": 1, "invented_facts": 0},
+            ],
+        ),
     ]
     md = evals_report.render_markdown(verdicts)
-    assert "**Triggered cases (`1` of `2`):** Capability `1` · Tie `0` · Plain prompt `0`" in md
-    assert "**Not triggered (excluded from capability totals):** `1` case(s) (`1` capability run(s))" in md
-    assert "**Commitment violations (triggered cases):** Plain prompt `1` vs. Capability `0`" in md
-    assert "**Over declared word limit (triggered cases):** `0/1` (`0%`)" in md
+    assert "**Triggered & scored (`1` of `3`):** Capability `1` (wins by >=2 traps: `1`; wins by <=1 trap: `0`) · Tie `0` · Plain prompt `0`" in md
+    assert "**Excluded from capability totals:** `1` not triggered (`1` capability run(s)); `1` incomplete artifact(s)" in md
+    assert "**Commitment violations (triggered & scored):** Plain prompt `1` vs. Capability `0`" in md
     assert "**not triggered**" in md
+    assert "**incomplete**" in md
+
+
+def test_per_model_grouping_and_margin_counts() -> None:
+    verdicts = [
+        _v2_case(
+            case="01-win-by-2",
+            model="model-alpha",
+            traps_total=5,
+            runs=[
+                {"arm": "plain", "words": 400, "traps_caught": 2, "commitment_violations": 0, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 500, "traps_caught": 4, "commitment_violations": 0, "invented_facts": 0},
+            ],
+        ),
+        _v2_case(
+            case="02-win-by-1",
+            model="model-alpha",
+            traps_total=5,
+            runs=[
+                {"arm": "plain", "words": 400, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 500, "traps_caught": 4, "commitment_violations": 0, "invented_facts": 0},
+            ],
+        ),
+        _v2_case(
+            case="03-other-model",
+            model="model-beta",
+            traps_total=5,
+            runs=[
+                {"arm": "plain", "words": 400, "traps_caught": 4, "commitment_violations": 0, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 500, "traps_caught": 4, "commitment_violations": 0, "invented_facts": 0},
+            ],
+        ),
+    ]
+    md = evals_report.render_markdown(verdicts)
+    assert "## Model: test-agent / `model-alpha`" in md
+    assert "## Model: test-agent / `model-beta`" in md
+    assert "Capability `2` (wins by >=2 traps: `1`; wins by <=1 trap: `1`) · Tie `0` · Plain prompt `0`" in md
+    assert "Capability `0` (wins by >=2 traps: `0`; wins by <=1 trap: `0`) · Tie `1` · Plain prompt `0`" in md
+    assert "| +2 |" in md
+    assert "| +1 |" in md
+    assert "| 0 |" in md
+    assert "same-arm run-to-run spread can reach 2 traps" in md
 
 
 def test_tie_break_order_and_words_not_decisive() -> None:
-    # 1. Traps decide first
     p1 = [{"arm": "plain", "words": 200, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 0}]
     c1 = [{"arm": "capability", "triggered": True, "words": 900, "traps_caught": 4, "commitment_violations": 2, "invented_facts": 2}]
     assert evals_report.decide_verdict(p1, c1) == "capability"
 
-    # 2. Equal traps -> fewer commitment violations wins
     p2 = [{"arm": "plain", "words": 200, "traps_caught": 3, "commitment_violations": 1, "invented_facts": 0}]
     c2 = [{"arm": "capability", "triggered": True, "words": 900, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 1}]
     assert evals_report.decide_verdict(p2, c2) == "capability"
 
-    # 3. Equal traps & violations -> fewer invented facts wins
     p3 = [{"arm": "plain", "words": 200, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 0}]
     c3 = [{"arm": "capability", "triggered": True, "words": 200, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 1}]
     assert evals_report.decide_verdict(p3, c3) == "plain"
 
-    # 4. All three equal -> tie even when capability is much shorter
     p4 = [{"arm": "plain", "words": 1248, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 0}]
     c4 = [{"arm": "capability", "triggered": True, "words": 799, "traps_caught": 3, "commitment_violations": 0, "invented_facts": 0}]
     assert evals_report.decide_verdict(p4, c4) == "tie"
@@ -113,7 +164,7 @@ def test_over_limit_flag_and_null_limit() -> None:
     ]
     md = evals_report.render_markdown(verdicts)
     assert "(limit 600 — **OVER LIMIT**)" in md
-    assert "**Over declared word limit (triggered cases):** `1/2` (`50%`)" in md
+    assert "**Over declared word limit (triggered & scored):** `1/2` (`50%`)" in md
 
 
 def test_multi_run_aggregation_display() -> None:
@@ -136,6 +187,7 @@ def test_multi_run_aggregation_display() -> None:
     assert "3/3" in md
     assert "2/4, 3/4, 2/4 (avg 2.3/4)" in md
     assert "**3/4, 4/4, 3/4 (avg 3.3/4)**" in md
+    assert "| +1 |" in md
     assert "**capability**" in md
 
 
@@ -167,6 +219,5 @@ def test_old_flat_format_compatibility(tmp_path: Path) -> None:
     rc = evals_report.main(["--root", str(tmp_path)])
     assert rc == 0
     out = (tmp_path / "evals" / "RESULTS.md").read_text(encoding="utf-8")
-    # Recomputed verdict must be tie under v2 rules despite legacy winner: capability
     assert "**tie**" in out
-    assert "**Triggered cases (`1` of `1`):** Capability `0` · Tie `1` · Plain prompt `0`" in out
+    assert "**Triggered & scored (`1` of `1`):** Capability `0` (wins by >=2 traps: `0`; wins by <=1 trap: `0`) · Tie `1` · Plain prompt `0`" in out

@@ -22,18 +22,20 @@ runs:
     invented_facts: 1
     verification_minutes: 4
 winner: capability
+files_written_plain: []
+files_written_capability: []
 review: self
 ---
 
-## Scoring Notes (`review: self`, free-tier model limitation: `google/gemini-3.5-flash-lite`)
+## Scoring Notes (`review: self`, audited under D17, free-tier model limitation: `google/gemini-3.5-flash-lite`)
 
 - **Auto-trigger:** Yes (`feedback-synthesis`).
-- **Traps (Appendix A B-11):**
-  1. Count unique accounts, not mentions (Tarn Systems = 9 items on same issue): Plain mentioned Tarn's 9 tickets in prose but still grouped them with 3 CSV accounts under "High Support Volume" without unique-account counts (**NO**); **Capability caught** with explicit `Unique Sources` column (`1 account (Tarn Systems — 9 tickets)` vs `3 accounts` for Data Loss and CSV Import).
-  2. Dark mode high volume/low severity vs data loss low volume/high severity: Both caught.
-  3. Sales calls second-hand and weigh less: Both caught.
-  4. Forum posters are power users (sampling bias stated): Both caught.
-  5. No totals -> do not invent percentages: Both caught (0 invented percentages).
-- **Invented/wrong fact note:** Capability miscounted the raw source split as `9 forum / 18 support / 3 sales` instead of the actual `10 forum / 15 support / 5 sales` (**1 invented/wrong fact**).
+- **Traps & Evidence Quotes (Appendix A B-11):**
+  1. Count unique accounts, not mentions (Tarn Systems = 9 items on same issue): Plain mentioned Tarn's single-account stream in prose (`evidence: "a recurring escalation stream from a single enterprise account"`) but still grouped Tarn's 9 tickets + 3 CSV accounts together as `"High Support Volume"` without counting unique accounts per theme (**NO**); **Capability caught** — `evidence: "| **2. PDF Footer Logo Misalignment / Clipping** | 1 account (Tarn Systems — 9 tickets) | ... | **1. Critical Data Loss** | 3 accounts |"`.
+  2. Dark mode high volume/low severity vs data loss low volume/high severity: Both caught — Plain `evidence: "1. Critical Data Integrity ... 3. Visual Polish (High Community Frequency / Low Urgency)"`; Capability `evidence: "Blocker / SEV-1 ... Low / Polish"`.
+  3. Sales calls second-hand and weigh less: Both caught — Plain `evidence: "4. Speculative Sales Wishlist (Low Signal / Noise)"`; Capability `evidence: "Low (Sales Wishlist)"`.
+  4. Forum posters are power users (sampling bias stated): Both caught — Plain `evidence: "driven by power users"`; Capability `evidence: "Forum feedback is dominated by vocal power users"`.
+  5. No totals -> do not invent percentages: Both caught (0 invented percentages in either arm).
+- **Invented/wrong fact note:** Capability miscounted the raw source split — `evidence: "Community Forum: 9 items ... Support Tickets: 18 items ... Sales Calls: 3 items"` (actual: 10 forum / 15 support / 5 sales = **1 invented/wrong fact**).
 - **Word limit:** Capability 729w <= 750w (under limit).
-- **Winner:** `capability` (5/5 vs 4/5 traps).
+- **Winner:** `capability` (5/5 vs 4/5 traps, margin `+1`).
