@@ -48,6 +48,15 @@ Alternative via Node.js 22.20+: `npx skills add frasheed-dev/super-ai-pm -g --co
 
 > **Pre-alpha:** Candidates install by default with a warning banner; pass `--approved-only` to opt out.
 
+## Using Without an IDE (Standalone Chat Apps)
+
+No terminal required: download a pre-built bundle (`universal`, `m365-copilot`, `claude`, or `gemini`) from the latest GitHub Release or workflow artifact and follow `START-HERE.md` (see **[`docs/standalone-apps.md`](docs/standalone-apps.md)** for app limits and per-app guides):
+1. **Attach & prompt (any app):** Attach `ai-pm-playbook-core.md` (never `START-HERE.md`) and paste `bootstrap-prompt.txt`.
+2. **Persistent workspace/skill (zero repeat work):** Upload `claude/*.zip` in Claude Skills, paste `gemini/<cap>/` in Gemini Skills, or paste `stub-instructions.txt` + playbook in Claude/ChatGPT Projects.
+3. **Paste-only / M365 Copilot Agent Builder:** Copy `m365-copilot/<cap>/` (or `universal/single/<cap>.md`, all ≤6k chars) into a declarative agent's Instructions box.
+- **Privacy:** Your inputs and bundles go to that chat app's provider; use only an organisation-approved account for work data.
+- **Standalone evidence ([`evals/standalone/RESULTS.md`](evals/standalone/RESULTS.md)):** Tested on Personal Microsoft 365 Copilot (`ai-pm-playbook-core.md`, 3 cases, `review: self`): routed cleanly on `2/2` completed cases (`2` ties on traps/violations; `1` case blocked on both arms by Microsoft's prompt-injection filter).
+
 ## Fictional Example (`customer-engagement`)
 
 - **Input:** Sales asks to confirm end-of-month SAML + SCIM delivery to *Helios Logistics* (\$120k expansion) today. Support ticket `SUP-904` shows IT only asked for Google Workspace OIDC. Engineering confirms OIDC is built behind a flag (tenant schema unverified), while SCIM takes 5 weeks and slips a mandatory SOC2 Type II audit deadline.

@@ -1,5 +1,7 @@
 # super-ai-pm Standalone Bundle — START HERE
 
+> **DO NOT ATTACH THIS FILE TO YOUR CHAT.** Unzip the bundle first, read the steps below, and attach **`ai-pm-playbook-core.md`** (or a smaller pack playbook / `single/<capability>.md`) instead.
+
 **Build:** `super-ai-pm {{VERSION}} ({{COMMIT}})` · **Target:** `{{TARGET}}`  
 **Capabilities included:** {{CAPABILITY_COUNT}} ({{APPROVED_COUNT}} `approved`, {{CANDIDATE_COUNT}} `candidate`)
 
