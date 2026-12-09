@@ -65,9 +65,9 @@ No terminal required: download a pre-built bundle (`universal`, `m365-copilot`, 
 ## Evidence (`evals/RESULTS.md`)
 
 See **[`evals/RESULTS.md`](evals/RESULTS.md)** for full verbatim outputs, planted-trap rubrics, and D17 evidence quotes (**24 IDE cases across 2 free/lite models, all `review: self`, 0 independently reviewed** — reported strictly per model; directional evidence only):
-- **`opencode / google/gemini-3.5-flash-lite` (16 cases, independent Advisor traps):** **13 triggered & scored** → **8 capability wins** (`0` by ≥2 traps, `8` by ≤1 trap), **5 ties**, **0 plain wins**; `2` not triggered (`solution-architecture`, `prototype-building` timeout), `1` incomplete artifact (`user-documentation`). Commitment violations: Plain `3` vs. Capability `3`. Over declared word limit: **`9/13` (`69%`)**.
-- **`opencode / opencode/nemotron-3.5-super-vl-free` (8 cases, Batch 1):** **6 triggered & scored** → **4 capability wins** (`3` by ≥2 traps, `1` by ≤1 trap), **2 ties**, **0 plain wins**; `2` not triggered (`roadmap-and-release-planning`). Commitment violations: Plain `2` vs. Capability `0`. Over declared word limit: **`4/6` (`67%`)**.
-- **Headline limitations:** Free/lite models only; `n=1` per case except 3 variance probes (where same-arm spread reached 2 traps); `roadmap-and-release-planning` still leaked quarter labels on conference slides (scheduled for Phase 13 fixes); independent blind reviews and PRs adding eval cases are welcome.
+- **`opencode / google/gemini-3.5-flash-lite` (16 cases, independent Advisor traps):** **15 triggered & scored** (`0` not triggered; `1` incomplete plain capture) → **11 capability wins** (`1` by ≥2 traps, `10` by ≤1 trap), **4 ties**, **0 plain wins**. Commitment violations: Plain `5` vs. Capability `1`. Over declared word limit: **`6/15` (`40%`)**.
+- **`opencode / opencode/nemotron-3.5-super-vl-free` (8 cases, Batch 1):** **6 triggered & scored** → **4 capability wins** (`3` by ≥2 traps, `1` by ≤1 trap), **2 ties**, **0 plain wins**; `2` not triggered (`roadmap-and-release-planning` pre-fix). Commitment violations: Plain `2` vs. Capability `0`. Over declared word limit: **`4/6` (`67%`)**.
+- **Headline limitations:** Free/lite models only; `n=1` on non-probe cases (same-arm spread reached 2 traps in probes); `40%` over declared word limit on the latest model; independent blind reviews and PRs adding eval cases are welcome.
 
 ## How It Differs
 

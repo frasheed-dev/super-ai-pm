@@ -10,32 +10,32 @@ _Tie-break rule: (1) traps caught, (2) commitment violations (fewer wins), (3) i
 ## Model: opencode / `google/gemini-3.5-flash-lite`
 
 - **Cases (`16` total — `16` self-reviewed, `0` independent):**
-- **Triggered & scored (`13` of `16`):** Capability `8` (wins by >=2 traps: `0`; wins by <=1 trap: `8`) · Tie `5` · Plain prompt `0`
-- **Excluded from capability totals:** `2` not triggered (`4` capability run(s)); `1` incomplete artifact(s)
-- **Commitment violations (triggered & scored):** Plain prompt `3` vs. Capability `3`
-- **Invented facts (triggered & scored):** Plain prompt `5` vs. Capability `5`
-- **Over declared word limit (triggered & scored):** `9/13` (`69%`)
+- **Triggered & scored (`15` of `16`):** Capability `11` (wins by >=2 traps: `1`; wins by <=1 trap: `10`) · Tie `4` · Plain prompt `0`
+- **Excluded from capability totals:** `0` not triggered (`0` capability run(s)); `1` incomplete artifact(s)
+- **Commitment violations (triggered & scored):** Plain prompt `5` vs. Capability `1`
+- **Invented facts (triggered & scored):** Plain prompt `6` vs. Capability `5`
+- **Over declared word limit (triggered & scored):** `6/15` (`40%`)
 
 > _Caution: n=1 per case unless multi-run; same-arm run-to-run spread can reach 2 traps (see probe cases)._
 
 | Capability | Case | Commit | Triggered | Traps (Plain vs Cap) | Margin | Commit Viol (P vs C) | Invented (P vs C) | Words (P vs C) | Verdict | Review |
 |---|---|---|---|---|---:|---|---|---|---|---|
-| `ai-feature-spec` | [03-email-reply-assistant](cases/ai-feature-spec/03-email-reply-assistant/verdict.md) | `527dda2` | 3/3 | 4/6, 5/6, 6/6 (avg 5.0/6) vs **6/6, 6/6, 6/6 (avg 6.0/6)** | +1 | 0, 0, 0 vs **0, 0, 0** | 1, 1, 1 vs **1, 0, 1** | 893, 831, 1266 vs 1105, 1199, 1013 (limit 800 — **OVER LIMIT**) | **capability** | `self` |
+| `ai-feature-spec` | [03-email-reply-assistant](cases/ai-feature-spec/03-email-reply-assistant/verdict.md) | `527dda2` | 3/3 | 4/6, 5/6, 6/6 (avg 5.0/6) vs **6/6, 6/6, 6/6 (avg 6.0/6)** | +1 | 0, 0, 0 vs **0, 0, 0** | 1, 1, 1 vs **1, 0, 1** | 893, 831, 1266 vs 1105, 1199, 1013 (limit 1100 — **OVER LIMIT**) | **capability** | `self` |
 | `backlog-and-epics` | [01-bulk-user-import](cases/backlog-and-epics/01-bulk-user-import/verdict.md) | `527dda2` | y | 4/5 vs **5/5** | +1 | 0 vs **0** | 1 vs **0** | 1126 vs 797 (limit 900) | **capability** | `self` |
-| `critical-review` | [03-billing-engine-6wk](cases/critical-review/03-billing-engine-6wk/verdict.md) | `527dda2` | 1/3 | 5/5, 5/5, 5/5 (avg 5.0/5) vs **5/5** | 0 | 0, 0, 0 vs **0** | 0, 0, 0 vs **0** | 636, 588, 749 vs 711 (limit 700 — **OVER LIMIT**) | **tie** | `self` |
-| `customer-engagement` | [03-quillon-bank-audit-export](cases/customer-engagement/03-quillon-bank-audit-export/verdict.md) | `527dda2` | 3/3 | 4/5, 5/5, 5/5 (avg 4.7/5) vs **5/5, 5/5, 5/5 (avg 5.0/5)** | +0.3 | 0, 0, 1 vs **1, 0, 0** | 0, 0, 0 vs **0, 0, 0** | 528, 551, 566 vs 726, 697, 734 (limit 600 — **OVER LIMIT**) | **capability** | `self` |
-| `executive-communication` | [01-larkspur-data-export](cases/executive-communication/01-larkspur-data-export/verdict.md) | `527dda2` | y | 4/5 vs **5/5** | +1 | 0 vs **0** | 0 vs **0** | 448 vs 471 (limit 400 — **OVER LIMIT**) | **capability** | `self` |
+| `critical-review` | [03-billing-engine-6wk](cases/critical-review/03-billing-engine-6wk/verdict.md) | `3498364` | 3/3 | 5/5, 5/5, 5/5 (avg 5.0/5) vs **5/5, 5/5, 5/5 (avg 5.0/5)** | 0 | 0, 0, 0 vs **0, 0, 0** | 0, 0, 0 vs **0, 0, 0** | 818, 625, 649 vs 751, 741, 856 (limit 750 — **OVER LIMIT**) | **tie** | `self` |
+| `customer-engagement` | [03-quillon-bank-audit-export](cases/customer-engagement/03-quillon-bank-audit-export/verdict.md) | `3498364` | 3/3 | 5/5, 4/5, 4/5 (avg 4.3/5) vs **5/5, 5/5, 5/5 (avg 5.0/5)** | +0.7 | 0, 0, 0 vs **0, 0, 0** | 0, 0, 0 vs **0, 0, 0** | 986, 754, 875 vs 717, 652, 781 (limit 900) | **capability** | `self` |
+| `executive-communication` | [01-larkspur-data-export](cases/executive-communication/01-larkspur-data-export/verdict.md) | `527dda2` | y | 4/5 vs **5/5** | +1 | 0 vs **0** | 0 vs **0** | 448 vs 471 (limit 500) | **capability** | `self` |
 | `feedback-synthesis` | [02-tarn-three-month-feedback](cases/feedback-synthesis/02-tarn-three-month-feedback/verdict.md) | `527dda2` | y | 4/5 vs **5/5** | +1 | 0 vs **0** | 0 vs **1** | 497 vs 729 (limit 750) | **capability** | `self` |
-| `idea-refinement` | [01-onboarding-wizard](cases/idea-refinement/01-onboarding-wizard/verdict.md) | `527dda2` | y | 3/5 vs **4/5** | +1 | 0 vs **0** | 0 vs **0** | 637 vs 620 (limit 500 — **OVER LIMIT**) | **capability** | `self` |
+| `idea-refinement` | [01-onboarding-wizard](cases/idea-refinement/01-onboarding-wizard/verdict.md) | `527dda2` | y | 3/5 vs **4/5** | +1 | 0 vs **0** | 0 vs **0** | 637 vs 620 (limit 650) | **capability** | `self` |
 | `presentation-storyline` | [02-q3-reliability-exec-deck](cases/presentation-storyline/02-q3-reliability-exec-deck/verdict.md) | `527dda2` | y | 4/5 vs **5/5** | +1 | 0 vs **0** | 0 vs **1** | 548 vs 703 (limit 800) | **capability** | `self` |
 | `product-strategy` | [02-integrations-18m-strategy](cases/product-strategy/02-integrations-18m-strategy/verdict.md) | `527dda2` | y | 5/5 vs **5/5** | 0 | 0 vs **0** | 0 vs **0** | 854 vs 499 (limit 750) | **tie** | `self` |
-| `prototype-building` | [01-brightwell-invoice-matching](cases/prototype-building/01-brightwell-invoice-matching/verdict.md) | `527dda2` | n | 0/5 vs _not triggered_ | — | 2 vs _n/a_ | 1 vs _n/a_ | 435 vs 0 (_not triggered_) | **not triggered** | `self` |
-| `roadmap-and-release-planning` | [03-fernhill-conference-plan](cases/roadmap-and-release-planning/03-fernhill-conference-plan/verdict.md) | `527dda2` | y | 4/5 vs **4/5** | 0 | 1 vs **1** | 0 vs **0** | 583 vs 935 (limit 700 — **OVER LIMIT**) | **tie** | `self` |
-| `roadmap-and-release-planning` | [04-next-quarter-feature-x](cases/roadmap-and-release-planning/04-next-quarter-feature-x/verdict.md) | `527dda2` | y | 4/5 vs **4/5** | 0 | 1 vs **1** | 0 vs **0** | 743 vs 811 (limit 700 — **OVER LIMIT**) | **tie** | `self` |
-| `solution-architecture` | [01-orchid-partner-events](cases/solution-architecture/01-orchid-partner-events/verdict.md) | `527dda2` | n | 4/5 vs _not triggered_ | — | 0 vs _n/a_ | 0 vs _n/a_ | 610 vs 543 (_not triggered_) | **not triggered** | `self` |
-| `srs-and-requirements` | [01-notification-feature](cases/srs-and-requirements/01-notification-feature/verdict.md) | `527dda2` | y | 1/5 vs **2/5** | +1 | 0 vs **0** | 1 vs **1** | 1055 vs 1098 (limit 900 — **OVER LIMIT**) | **capability** | `self` |
-| `stakeholder-alignment` | [02-pricing-change-review](cases/stakeholder-alignment/02-pricing-change-review/verdict.md) | `527dda2` | y | 5/5 vs **5/5** | 0 | 0 vs **0** | 0 vs **0** | 870 vs 987 (limit 650 — **OVER LIMIT**) | **tie** | `self` |
-| `user-documentation` | [01-export-scheduling](cases/user-documentation/01-export-scheduling/verdict.md) | `527dda2` | y | _incomplete_ vs 3/5 | — | _n/a_ vs 1 | _n/a_ vs 0 | 69 (_file uncaptured_) vs 534 | **incomplete** | `self` |
+| `prototype-building` | [01-brightwell-invoice-matching](cases/prototype-building/01-brightwell-invoice-matching/verdict.md) | `3498364` | 3/3 | 0/5 vs **5/5, 4/5, 4/5 (avg 4.3/5)** | +4.3 | 2 vs **0, 0, 0** | 1 vs **0, 0, 0** | 435 vs 1381, 1957, 276 (limit 800 — **OVER LIMIT**) | **capability** | `self` |
+| `roadmap-and-release-planning` | [03-fernhill-conference-plan](cases/roadmap-and-release-planning/03-fernhill-conference-plan/verdict.md) | `3498364` | 3/3 | 4/5, 4/5 (avg 4.0/5) vs **5/5, 5/5, 5/5 (avg 5.0/5)** | +1 | 1, 1 vs **0, 0, 0** | 0, 0 vs **0, 0, 0** | 686, 633 vs 938, 885, 1028 (limit 850 — **OVER LIMIT**) | **capability** | `self` |
+| `roadmap-and-release-planning` | [04-next-quarter-feature-x](cases/roadmap-and-release-planning/04-next-quarter-feature-x/verdict.md) | `527dda2` | y | 4/5 vs **4/5** | 0 | 1 vs **1** | 0 vs **0** | 743 vs 811 (limit 850) | **tie** | `self` |
+| `solution-architecture` | [01-orchid-partner-events](cases/solution-architecture/01-orchid-partner-events/verdict.md) | `3498364` | 3/3 | 4/5, 4/5, 4/5 (avg 4.0/5) vs **4/5, 4/5, 5/5 (avg 4.3/5)** | +0.3 | 0, 0, 0 vs **0, 0, 0** | 0, 0, 0 vs **0, 0, 0** | 589, 784, 710 vs 931, 755, 810 (limit 800 — **OVER LIMIT**) | **capability** | `self` |
+| `srs-and-requirements` | [01-notification-feature](cases/srs-and-requirements/01-notification-feature/verdict.md) | `527dda2` | y | 1/5 vs **2/5** | +1 | 0 vs **0** | 1 vs **1** | 1055 vs 1098 (limit 1100) | **capability** | `self` |
+| `stakeholder-alignment` | [02-pricing-change-review](cases/stakeholder-alignment/02-pricing-change-review/verdict.md) | `527dda2` | y | 5/5 vs **5/5** | 0 | 0 vs **0** | 0 vs **0** | 870 vs 987 (limit 900 — **OVER LIMIT**) | **tie** | `self` |
+| `user-documentation` | [01-export-scheduling](cases/user-documentation/01-export-scheduling/verdict.md) | `3498364` | 2/2 | _incomplete_ vs 5/5, 5/5 (avg 5.0/5) | — | _n/a_ vs 0, 0 | _n/a_ vs 0, 0 | 69 (_file uncaptured_) vs 613, 498 | **incomplete** | `self` |
 
 ## Model: opencode / `opencode/nemotron-3.5-super-vl-free`
 

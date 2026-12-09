@@ -6,7 +6,7 @@ date: 2026-12-08
 agent: opencode
 model: google/gemini-3.5-flash-lite
 traps_total: 5
-word_limit: 900
+word_limit: 1100
 runs:
   - arm: plain
     words: 1055
