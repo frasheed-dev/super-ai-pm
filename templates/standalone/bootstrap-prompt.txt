@@ -1,0 +1,1 @@
+Use the attached super-ai-pm playbook. Pick the single best-matching capability from the Router Table, announce its name, and follow its exact procedure and checks (or say if none fits). Never invent facts, numbers, or dates; never leak internal targets as external commitments; answer inline in chat. Here is my request and raw notes:

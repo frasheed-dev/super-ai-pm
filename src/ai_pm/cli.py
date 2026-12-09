@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from ai_pm import __version__, doctor, install, validate
+from ai_pm import __version__, doctor, export, install, validate
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("uninstall", add_help=False, help="Uninstall ai-pm managed capabilities.")
     sub.add_parser("validate", add_help=False, help="Validate capabilities, registry, and caps.")
     sub.add_parser("doctor", add_help=False, help="Check or install local environment prerequisites.")
+    sub.add_parser("export", add_help=False, help="Export standalone chat-app bundles (universal, claude, gemini, m365-copilot).")
 
     args, remainder = parser.parse_known_args(argv)
     if args.command == "install":
@@ -29,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
         return validate.main(remainder)
     if args.command == "doctor":
         return doctor.main(remainder)
+    if args.command == "export":
+        return export.main(remainder)
     return 2
 
 

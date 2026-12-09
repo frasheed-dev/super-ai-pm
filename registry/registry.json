@@ -379,5 +379,52 @@
       "modifications": "Original capability structuring decks into assertion-evidence storylines, speaker notes, tough Q&A, and optional diagram-design handoff",
       "lastReviewed": "2026-12-08"
     }
+  },
+  "packs": {
+    "customer": [
+      "customer-engagement",
+      "executive-communication",
+      "stakeholder-alignment",
+      "feedback-synthesis",
+      "presentation-storyline"
+    ],
+    "build": [
+      "solution-architecture",
+      "prototype-building",
+      "srs-and-requirements",
+      "backlog-and-epics",
+      "user-documentation"
+    ],
+    "ai-feature": [
+      "ai-feature-spec",
+      "critical-review",
+      "prototype-building"
+    ],
+    "strategy": [
+      "roadmap-and-release-planning",
+      "product-strategy",
+      "idea-refinement",
+      "critical-review",
+      "stakeholder-alignment"
+    ],
+    "core": [
+      "customer-engagement",
+      "critical-review",
+      "solution-architecture",
+      "prototype-building",
+      "ai-feature-spec",
+      "srs-and-requirements",
+      "backlog-and-epics",
+      "roadmap-and-release-planning",
+      "executive-communication",
+      "user-documentation"
+    ],
+    "optional": [
+      "idea-refinement",
+      "product-strategy",
+      "stakeholder-alignment",
+      "feedback-synthesis",
+      "presentation-storyline"
+    ]
   }
 }

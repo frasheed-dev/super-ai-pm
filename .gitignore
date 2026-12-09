@@ -16,6 +16,7 @@ build/
 # Private/local notes (never commit)
 .docs/
 DEV_DASHBOARD*.md
+dist/
 *.local.md
 .env
 .env.*
