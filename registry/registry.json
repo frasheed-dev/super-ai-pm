@@ -95,7 +95,7 @@
     },
     "critical-review": {
       "tier": "core",
-      "status": "approved",
+      "status": "candidate",
       "license": "Apache-2.0",
       "sources": [
         {

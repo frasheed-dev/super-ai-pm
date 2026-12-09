@@ -48,7 +48,7 @@ Ask for what is missing; **never invent** accuracy metrics, latency SLAs, or rea
 
 Present the complete spec inline in chat by default. Do not create, write, or save any files unless the user explicitly asks you to save a file — and even then, confirm the file path and whether to overwrite first.
 
-Keep the spec tight and testable (**under 800 words**):
+Keep the spec tight and testable (**under 1,100 words**; concise 1-line rows in the eval table; label EVERY latency, cost, accuracy, or rollback number as `user-confirmed`, `suggested (to calibrate)`, or `unknown`):
 
 1. **Baseline & "Why AI?" Verdict** (AI vs manual vs deterministic rules)
 2. **Initial Evaluation Set** (table: Case ID | Bucket [Normal / Ambiguous / Should-decline / Adversarial] | Input Summary | Expected Behaviour / Refusal)

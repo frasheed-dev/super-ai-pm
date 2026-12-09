@@ -37,20 +37,20 @@ Ask for what is missing; **never invent** requirements or fake verification resu
      3. Run the **ugly and edge cases first** (missing data, ambiguous inputs, refusal cases).
      4. Record what broke, what surprised you, and whether the idea deserves a PRD or should be killed.
    - **Loop B — Thin-slice Build loop (Demo & Handoff):**
-     1. Cut scope to **one end-to-end vertical slice** that proves the user flow.
-     2. Implement in small verifiable steps; **run and verify** each step before moving on (never claim it works without running it).
+     1. **Safety check first:** Flag and **never** reuse real/production data (bank accounts, IBANs, real customer PII) or live-looking API keys/credentials from the input (do not echo the key; replace with synthetic data and env-var placeholders). Never display unmeasured accuracy claims (e.g. "99% accurate").
+     2. **One-file thin slice first (strict timebox):** Cut a multi-feature wish list down to **one end-to-end vertical slice** and explicitly name what is cut for the timebox. Present the thin-slice plan, synthetic demo code (single file), and R&D Handoff Notes **inline in chat first** — do not scaffold a multi-file project or install packages unless the user explicitly asks.
      3. Keep mock/synthetic data clearly separated from logic.
-     4. Write short **R&D Handoff Notes** (what was validated, shortcuts/mocks taken, open architectural questions, and explicit "not production-ready" caveats).
+     4. Write short **R&D Handoff Notes** (what was validated, shortcuts/mocks taken, open architectural questions, and an explicit **"Not production-ready — do not give to pilot customers"** caveat).
 3. **Verify before showing or claiming done:**
    - Run the prototype on both happy-path and ugly/edge cases; report exact observed behaviour and any remaining failures plainly.
 
 ## Output
 
-Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
+Answer in chat by default; do not create or write files unless explicitly asked (confirm path and overwrite first). Keep the full response concise (**under 800 words** including thin-slice code and handoff notes):
 
-1. **Working prototype** (running locally with synthetic/fictional data only)
-2. **Verification Log** (commands run, happy-path + edge-case results)
-3. **Learning Summary** (Spike-first) **or R&D Handoff Notes** (Build loop) — under **400 words**
+1. **Safety Flags & Thin-Slice Scope** (flagged PII/credentials/unmeasured claims, chosen 1-slice scope, explicit cuts)
+2. **Minimal Single-File Prototype** (synthetic/fictional data only, inline)
+3. **Learning Summary** (Spike-first) **or R&D Handoff Notes** (Build loop — under **400 words**, explicitly marking code as **not production-ready**)
 
 ## What stays yours
 

@@ -44,13 +44,13 @@ If R&D has not verified feasibility yet, explicitly record that under **Unknowns
    - **Audience views (consistent commitments across all):**
      - *R&D action:* concrete investigation or scoped spike, not vague "look into it."
      - *Sales / CS guidance:* what can be said on the call, what must NOT be promised, and the discovery questions to ask.
-     - *Customer-safe update / call agenda:* acknowledges the observed problem, states concrete next steps and dates *only* for approved actions, and avoids unapproved delivery dates.
+     - *Customer-safe update / call agenda:* acknowledges the observed problem, states concrete next steps and dates *only* for approved actions, and **never** implies an unapproved delivery quarter, month, or early-access window.
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep the entire response under **1.5 pages (~600 words)** unless the user asks for full email drafts:
+Keep the entire response under **600 words** for brief-only prep, or under **900 words** when full customer email drafts or call scripts are requested (max 2–3 tight bullets per section):
 
 1. **Evidence Record** (4-part table or bullet list: Observed / Inferred / Verified / Unknowns)
 2. **Decision Brief** (Decision requested, 2–3 options with trade-offs, open risks)

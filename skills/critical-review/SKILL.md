@@ -1,6 +1,6 @@
 ---
 name: critical-review
-description: Stress-test a product plan, PRD, roadmap, decision brief, or strategy using grilling, pre-mortem, assumption inversion, and adversarial lenses (sceptical principal engineer, sales lead at renewal, time-starved power user, competitor). Use before committing engineering time or executive sign-off.
+description: "Poke holes in or stress-test a product plan, migration plan, PRD, roadmap, decision brief, or strategy before taking it to engineering or executive sign-off ('what could go wrong', 'stress-test this', 'red-team this'). Uses assumption inversion, Top 3 pre-mortem failure chains, and four adversarial lenses (sceptical principal engineer, sales lead at renewal, time-starved power user, competitor)."
 license: Apache-2.0
 ---
 
@@ -42,7 +42,7 @@ Ask for what is missing; **never invent** evidence or metrics:
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep the critique sharp and decision-ready (**under 700 words**):
+Keep the critique sharp and decision-ready (**under 750 words**; max 3 assumptions, 3 pre-mortem chains, and 1–2 tight bullets per adversarial lens):
 
 1. **Verdict** (one line + biggest single risk)
 2. **Load-Bearing Assumptions & Falsification Tests** (table: Assumption | If false... | How to verify cheaply)

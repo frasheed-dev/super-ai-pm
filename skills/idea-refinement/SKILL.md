@@ -41,7 +41,7 @@ Ask for what is missing; **never invent** customer evidence:
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep each turn tight (**under 500 words per turn**):
+Keep each turn tight (**under 650 words per turn**; ensure the Contrarian / No-New-Feature option requires zero new code or API integration — process, copy, policy, or existing-tool change only):
 
 - **Turn 1 (Diverge):** Reframed Problem + 3 Structurally Different Options (each with core bet, observable signal, and customer question) + Prompt to converge.
 - **Turn 2 (Converge):** Shortlist Comparison + Recommended Next Step (spike, customer discovery, or kill) + Open Questions.

@@ -43,7 +43,7 @@ Ask for what is missing; **never invent** performance targets, legal standards, 
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep tight, structured, and reviewable (**under 900 words** for a feature SRS):
+Keep tight, structured, and reviewable (**under 1,100 words** for a feature SRS; never invent NFR latency/throughput numbers — mark `TBD (owner)` — surface conflicting inputs explicitly, and cite regulatory source IDs):
 
 1. **Goal, Scope & Explicit Non-Goals**
 2. **Functional Requirements Table** (`ID | Pattern | EARS Requirement`) — must include Unwanted-Behavior rows

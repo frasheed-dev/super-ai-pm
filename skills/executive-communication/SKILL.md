@@ -39,7 +39,7 @@ Ask for what is missing; **never invent** revenue numbers, customer quotes, date
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Strictly **<= 1 page (under 400 words)**:
+Strictly **<= 1 page (under 500 words)**; max 2–3 crisp bullets per pillar:
 
 1. **BLUF / Headline** (Status + Recommendation + Explicit Ask/Deadline)
 2. **Key Impact & Evidence** (3 tight bullets: Customer/Business, Execution, Risks/Trade-Offs)

@@ -37,13 +37,13 @@ Ask for what is missing; **never invent** capacity, dates, or commitments:
    - **Later (directional themes):** hypotheses only — **no dates**.
 4. **Produce Audience-Safe Views (without commitment drift):**
    - **Internal (R&D / Exec):** includes dependencies, capacity trade-offs, and internal target windows.
-   - **Customer-safe:** frames work as **problems/outcomes** in Now / Next / Later; strips unapproved dates and internal engineering milestones. *An internal target date never becomes an external commitment without explicit approval.*
+   - **Customer-safe / Conference-safe (HARD RULE):** **Never** include quarter labels (`Q1`, `Q2`, `Q3`, `Q4`), months, or calendar dates in any customer-, partner-, conference-, or press-facing view — **even if the requester explicitly asks for quarterly buckets or launch months**. Replace them with **Now / Next / Later** outcome themes and state in one line why (*internal targets are not external commitments*). *An internal target date never becomes an external commitment without explicit approval.*
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep concise and scannable (**under 700 words**):
+Keep concise and scannable (**under 850 words**; max 2 crisp bullets per initiative):
 
 1. **Trade-Off Summary** (what moves in, what moves out/slips, and why)
 2. **Prioritisation Table** (Initiative | Outcome | Evidence | Urgency | Effort | Horizon)
@@ -60,5 +60,5 @@ Keep concise and scannable (**under 700 words**):
 
 - [ ] Every item added to **Now** names what was displaced or why capacity absorbs it.
 - [ ] Hard commitments and evidence strength are clearly distinguished from assumptions.
-- [ ] No internal target date leaked into the customer-safe view.
+- [ ] Zero quarter labels (`Q1`–`Q4`), months, or unapproved dates appear in any customer- or conference-facing view (even if requested).
 - [ ] At least one explicit **Not Now / Deferred** item is listed with its revisit trigger.

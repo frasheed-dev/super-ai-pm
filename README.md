@@ -13,7 +13,7 @@ Senior and principal product engineers, product managers, and product owners in 
 | Capability | Purpose | Status |
 |---|---|---|
 | [`customer-engagement`](skills/customer-engagement/SKILL.md) | 4-bucket evidence record (observed/inferred/verified/unknowns), multi-audience decision brief, checks for customer-safe updates without unapproved dates | `approved` |
-| [`critical-review`](skills/critical-review/SKILL.md) | Assumption inversion, Top 3 pre-mortem failure chains, 4 adversarial lenses, <=3 cheap de-risking tests | `approved` |
+| [`critical-review`](skills/critical-review/SKILL.md) | Assumption inversion, Top 3 pre-mortem failure chains, 4 adversarial lenses, <=3 cheap de-risking tests | `candidate` |
 | [`solution-architecture`](skills/solution-architecture/SKILL.md) | C4 boundaries, compared options, interface/failure-mode table, lightweight ADR, inline Mermaid (+ optional `diagram-design`) | `candidate` |
 | [`prototype-building`](skills/prototype-building/SKILL.md) | 2-hour throwaway spike (ugly edge cases first) or thin-slice demo with R&D handoff notes; synthetic data only | `candidate` |
 | [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Evaluation-first AI spec: deterministic baseline check, 4-bucket eval set (incl. adversarial), no invented numbers, rollback | `approved` |
@@ -83,7 +83,7 @@ See **[`evals/RESULTS.md`](evals/RESULTS.md)** for full verbatim outputs, plante
 ## Privacy & Known Limitations
 
 - **Local tools, your own AI:** `ai-pm` never calls external AI or cloud services and collects no telemetry. Your agent sends prompts to its configured model provider — follow your organisation's data approval rules.
-- **Limitations:** 3 Core capabilities are `approved` (self-reviewed); the remaining 12 are `candidate` status pending full eval coverage and independent review; no document-reading CLI yet; not a PM database or SaaS tracker.
+- **Limitations:** 2 Core capabilities are `approved` (self-reviewed); the remaining 13 are `candidate` status pending full eval coverage and independent review; no document-reading CLI yet; not a PM database or SaaS tracker.
 
 ## Contributing & License
 

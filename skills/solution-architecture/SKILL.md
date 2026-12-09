@@ -1,6 +1,6 @@
 ---
 name: solution-architecture
-description: "Design and compare technical solution architectures (C4 context/container boundaries, interfaces, data flow, failure modes, and lightweight ADRs) for R&D feasibility reviews and customer technical talks. Outputs inline Mermaid diagrams by default and hands off to `diagram-design` if installed for editorial visuals. Use when proposing system architecture, interfaces, or technical trade-offs."
+description: "Recommend a technical architecture approach before a design review (webhooks vs polling vs message queues, event ingestion, APIs, C4 context/container boundaries, data residency, failure modes, idempotency, and lightweight ADRs). Outputs inline Mermaid diagrams by default and hands off to `diagram-design` if installed for editorial visuals. Use whenever comparing system architecture options or technical trade-offs."
 license: Apache-2.0
 ---
 

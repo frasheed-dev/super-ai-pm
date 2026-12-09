@@ -36,7 +36,7 @@ Ask for what is missing; **never invent** org charts, stakeholder opinions, or h
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep actionable and confidential-safe (**under 650 words**):
+Keep actionable and confidential-safe (**under 900 words**; max 2 crisp bullets per pre-wiring step):
 
 1. **Alignment Goal & Decision Owner (`D`)**
 2. **Stakeholder & Incentive Map** (`Role/Function | Incentive | Likely Objection | RAPID Role | Stance`)
