@@ -40,6 +40,13 @@ def _as_bool_triggered(val: Any) -> bool:
     return str(val).strip().lower() in {"y", "yes", "true", "1"}
 
 
+def _is_holdout(v: dict[str, Any]) -> bool:
+    val = v.get("holdout", False)
+    if isinstance(val, bool):
+        return val
+    return str(val).strip().lower() in {"y", "yes", "true", "1"}
+
+
 def parse_verdict(path: Path) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
@@ -190,7 +197,7 @@ def _fmt_margin(margin: float | None) -> str:
     return f"+{margin:.1f}" if margin > 0 else f"{margin:.1f}"
 
 
-def _render_model_section(model_key: str, verdicts: list[dict[str, Any]]) -> list[str]:
+def _render_verdict_block(heading: str, verdicts: list[dict[str, Any]]) -> list[str]:
     total_cases = len(verdicts)
     self_count = sum(1 for v in verdicts if v.get("review", "self") == "self")
     indep_count = sum(1 for v in verdicts if v.get("review") == "independent")
@@ -309,7 +316,7 @@ def _render_model_section(model_key: str, verdicts: list[dict[str, Any]]) -> lis
     over_pct = round((cases_over_limit / cases_with_limit) * 100) if cases_with_limit else 0
 
     lines = [
-        f"## Model: {model_key}",
+        heading,
         "",
         f"- **Cases (`{total_cases}` total — `{self_count}` self-reviewed, `{indep_count}` independent):**",
         f"- **Triggered & scored (`{scored_triggered_cases}` of `{total_cases}`):** Capability `{wins_cap}` (wins by >=2 traps: `{wins_ge2}`; wins by <=1 trap: `{wins_1}`) · Tie `{ties}` · Plain prompt `{wins_plain}`",
@@ -325,6 +332,20 @@ def _render_model_section(model_key: str, verdicts: list[dict[str, Any]]) -> lis
         *rows,
         "",
     ]
+    return lines
+
+
+def _render_model_section(model_key: str, verdicts: list[dict[str, Any]]) -> list[str]:
+    holdout = [v for v in verdicts if _is_holdout(v)]
+    tuned = [v for v in verdicts if not _is_holdout(v)]
+
+    if not holdout:
+        return _render_verdict_block(f"## Model: {model_key}", tuned)
+
+    lines = [f"## Model: {model_key}", ""]
+    lines.extend(_render_verdict_block("### Hold-out cases (unseen during tuning, D22)", holdout))
+    if tuned:
+        lines.extend(_render_verdict_block("### Development / tuned cases", tuned))
     return lines
 
 

@@ -22,6 +22,7 @@ def _v2_case(
     runs: list[dict],
     review: str = "self",
     artifact_status: str | None = None,
+    holdout: bool = False,
 ) -> dict:
     d = {
         "case": case,
@@ -38,6 +39,8 @@ def _v2_case(
     }
     if artifact_status:
         d["artifact_status"] = artifact_status
+    if holdout:
+        d["holdout"] = True
     return d
 
 
@@ -221,3 +224,53 @@ def test_old_flat_format_compatibility(tmp_path: Path) -> None:
     out = (tmp_path / "evals" / "RESULTS.md").read_text(encoding="utf-8")
     assert "**tie**" in out
     assert "**Triggered & scored (`1` of `1`):** Capability `0` (wins by >=2 traps: `0`; wins by <=1 trap: `0`) · Tie `1` · Plain prompt `0`" in out
+
+
+def test_holdout_and_tuned_reported_separately_per_model() -> None:
+    verdicts = [
+        _v2_case(
+            case="01-tuned",
+            model="model-x",
+            traps_total=5,
+            runs=[
+                {"arm": "plain", "words": 400, "traps_caught": 3, "commitment_violations": 1, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 500, "traps_caught": 5, "commitment_violations": 0, "invented_facts": 0},
+            ],
+            holdout=False,
+        ),
+        _v2_case(
+            case="02-holdout-win",
+            model="model-x",
+            traps_total=5,
+            runs=[
+                {"arm": "plain", "words": 400, "traps_caught": 4, "commitment_violations": 0, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 550, "traps_caught": 5, "commitment_violations": 0, "invented_facts": 0},
+            ],
+            holdout=True,
+        ),
+        _v2_case(
+            case="03-holdout-tie",
+            model="model-x",
+            traps_total=5,
+            runs=[
+                {"arm": "plain", "words": 400, "traps_caught": 5, "commitment_violations": 0, "invented_facts": 0},
+                {"arm": "capability", "triggered": "y", "words": 520, "traps_caught": 5, "commitment_violations": 0, "invented_facts": 0},
+            ],
+            holdout=True,
+        ),
+    ]
+    md = evals_report.render_markdown(verdicts)
+    assert "## Model: test-agent / `model-x`" in md
+    assert "### Hold-out cases (unseen during tuning, D22)" in md
+    assert "### Development / tuned cases" in md
+    holdout_section = md.split("### Hold-out cases (unseen during tuning, D22)", 1)[1].split(
+        "### Development / tuned cases", 1
+    )[0]
+    tuned_section = md.split("### Development / tuned cases", 1)[1]
+    assert "**Triggered & scored (`2` of `2`):** Capability `1` (wins by >=2 traps: `0`; wins by <=1 trap: `1`) · Tie `1` · Plain prompt `0`" in holdout_section
+    assert "02-holdout-win" in holdout_section
+    assert "01-tuned" not in holdout_section
+    assert "**Triggered & scored (`1` of `1`):** Capability `1` (wins by >=2 traps: `1`; wins by <=1 trap: `0`) · Tie `0` · Plain prompt `0`" in tuned_section
+    assert "01-tuned" in tuned_section
+    assert "02-holdout-win" not in tuned_section
+
