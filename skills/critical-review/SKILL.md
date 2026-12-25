@@ -1,64 +1,65 @@
 ---
 name: critical-review
-description: "Poke holes in or stress-test a product plan, migration plan, PRD, roadmap, decision brief, or strategy before taking it to engineering or executive sign-off ('what could go wrong', 'stress-test this', 'red-team this'). Uses assumption inversion, Top 3 pre-mortem failure chains, and four adversarial lenses (sceptical principal engineer, sales lead at renewal, time-starved power user, competitor)."
+description: "Be the sceptic in the room and poke holes in a draft plan, launch proposal, PRD, migration plan, roadmap, repo idea, or strategy before sign-off ('what could go wrong?', 'stress-test this', 'red-team this', 'give me your honest opinion on this plan before Monday'). Uncovers fragile assumptions, bad analogies or mismatched benchmarks, failure chains, and cheap falsification tests before committing engineering time."
 license: Apache-2.0
 ---
 
 # critical-review
 
-Expose the hidden assumptions, failure modes, and weak logic in a plan *before* engineering time or customer trust is spent.
+Expose the hidden assumptions, flawed benchmarks, failure modes, and weak logic in a plan *before* engineering time or customer trust is spent.
 
 ## When to use / when not to use
 
-- **Use** when you have a draft PRD, decision brief, roadmap trade-off, strategy, or architecture proposal and want to pressure-test it before acting.
-- **Do not use** when you haven't explored alternatives yet (use `idea-refinement` if installed), when you are still separating raw customer/sales inputs (use `customer-engagement`), or when you are designing an AI evaluation set (use `ai-feature-spec`).
+- **Use** when you have a draft plan, launch proposal, PRD, decision brief, roadmap trade-off, architecture pitch, or strategy and want a rigorous sceptical critique before acting or presenting.
+- **Do not use** when you haven't explored solution directions yet (use `idea-refinement` if installed), when you are untangling raw customer/account call notes (use `customer-engagement`), or when you are building an AI model evaluation set (use `ai-feature-spec`).
 
 ## Inputs
 
-Ask for what is missing; **never invent** evidence or metrics:
+Ask for what is missing; **never invent** evidence, benchmarks, or telemetry:
 
-1. **The artifact or proposal** — brief, PRD, roadmap change, or decision under review.
-2. **Stakes** — what is lost if this fails (engineering weeks, renewal, compliance, trust)?
-3. **Your own biggest doubt (ask first)** — what already makes you uneasy about this plan?
+1. **The proposal under review** — plan, PRD, launch brief, migration pitch, or strategic decision.
+2. **Stakes & deadline** — what breaks if this fails (engineering weeks, renewal, compliance, revenue, trust) and when the decision locks.
+3. **Author's biggest doubt (optional if plan is already pasted)** — if the user only names a topic without pasting the plan, ask for the plan and their own top doubt first; if the plan is already provided, deliver the full review immediately in Turn 1 without stalling.
 
 ## Procedure
 
-1. **Ask for the user's own hypothesis/doubt first** (if not already provided), then proceed — do not soften the critique to match their view.
-2. **Run Assumption Inversion:**
-   - Extract the **top 3–5 load-bearing assumptions** (if any one is false, the plan collapses).
-   - Invert each assumption ("What if the opposite is true?") and state: *What would we observe if the inversion were true, and what single question to a real customer or engineer would test it?*
-3. **Run a Pre-Mortem:**
-   - Assume it is 6 months later and this initiative failed or caused a costly incident. List the **3 most plausible failure chains** (concrete cause -> mechanism -> impact), not generic platitudes.
-4. **Apply the Four Adversarial Lenses** (skip any lens that truly does not apply, and state why):
-   - **Sceptical Principal Engineer:** hidden complexity, migration/maintenance drag, displaced commitments, brittle dependencies.
-   - **Sales Lead facing a hard renewal:** why this won't move the needle, objection traps, unfulfilled promises.
-   - **Time-starved Power User:** workflow friction, verification overhead, why they'll ignore it or revert to spreadsheets.
-   - **Competitor trying to make this obsolete:** how a rival undercuts or leapfrogs this approach.
-5. **Issue a Verdict & Minimum De-Risking Actions:**
-   - Verdict: **Proceed as-is** / **Proceed with guardrails** / **Pause and test assumptions first** / **Stop / reframe**.
-   - Name at most **3 concrete, cheap tests** to run before committing full build effort.
+1. **Audit Premise, Framing & Benchmark Validity First:**
+   - Challenge whether the plan solves the right problem and inspect every cited number or benchmark for **category mismatch** (e.g., applying consumer/prosumer conversion rates to regulated enterprise B2B, ignoring support/compliance gating, or assuming zero cannibalisation).
+2. **Run Assumption Inversion (Top 3–4 Load-Bearing Assumptions):**
+   - Pick the assumptions where, if *any one* fails, the plan misses its goal or timeline.
+   - Invert each (*"What if the opposite is true?"*), state what signal we would observe, and write **one cheap falsification check** (a query on existing data or a single question to a real engineer/customer this week).
+3. **Run a 6-Month Pre-Mortem (Top 3 Failure Chains):**
+   - Assume 6 months have passed and the launch failed or caused an incident. Trace **3 concrete causal chains** (`trigger -> mechanism -> business/operational damage`), including hidden cross-team bottlenecks (Legal, Security, Billing, Support, Ops).
+4. **Apply Four Adversarial Lenses** (1–2 non-overlapping points per applicable lens; skip any irrelevant lens with a 1-line reason):
+   - **Sceptical Principal Engineer:** hidden state/auth/billing complexity, unstaffed dependencies, migration or operational drag.
+   - **Sales / CS Lead at Renewal:** channel conflict, cannibalisation, procurement blockers, or broken customer expectations.
+   - **Time-Starved End User:** onboarding friction, compliance/IT hurdles, verification burden, why they abandon at step 2.
+   - **Competitor:** how an incumbent or fast rival neutralises or undercuts this move.
+5. **Deliver a Clear Verdict & <= 3 Pre-Commit Tests:**
+   - Verdict: **Proceed as-is** / **Proceed with guardrails** / **Pause — run falsification checks first** / **Stop / reframe**.
+   - List at most **3 concrete, cheap actions** (with owner) to run before locking commitments.
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep the critique sharp and decision-ready (**under 750 words**; max 3 assumptions, 3 pre-mortem chains, and 1–2 tight bullets per adversarial lens):
+Keep sharp, direct, and zero-fluff (**under 750 words**; max 3–4 rows in the assumptions table, 3 pre-mortem chains, and 1–2 bullets per lens):
 
-1. **Verdict** (one line + biggest single risk)
-2. **Load-Bearing Assumptions & Falsification Tests** (table: Assumption | If false... | How to verify cheaply)
-3. **Pre-Mortem (Top 3 Failure Chains)**
-4. **Adversarial Lens Findings** (only concrete, non-overlapping points)
-5. **Next 3 De-Risking Actions** (owner + cheap check)
+1. **Verdict & Biggest Single Vulnerability** (2–3 lines, zero filler praise)
+2. **Load-Bearing Assumptions & Cheap Falsification Tests** (`Assumption | If False (Impact) | Cheap Check Before Commit`)
+3. **Pre-Mortem: Top 3 Failure Chains** (`Cause -> Mechanism -> Consequence`)
+4. **Adversarial Perspectives** (non-overlapping blind spots only)
+5. **<= 3 De-Risking Actions Before Sign-Off** (owner + time-boxed check)
 
 ## What stays yours
 
 - Deciding which risks are acceptable vs release-blocking.
-- Validating model-generated critiques against real customers, engineers, and telemetry (model answers are hypotheses, not evidence).
-- Making the final go / pause / stop call.
+- Validating every critique against real telemetry, engineers, legal/finance owners, and customers (critiques are hypotheses, not proof).
+- Making the final go / pause / reframe decision.
 
 ## Checks
 
-- [ ] At least one critique directly challenges the framing of the problem, not just execution details.
-- [ ] Every assumption includes a concrete observation or customer/R&D question to test it.
-- [ ] Zero filler praise ("great start", "solid plan") — only decision-relevant critique.
-- [ ] Output ends with a clear verdict and <= 3 concrete de-risking actions.
+- [ ] At least one point challenges problem framing or benchmark/segment validity, not just execution polish.
+- [ ] Every load-bearing assumption pairs with a concrete, cheap falsification test.
+- [ ] Zero softening praise (*"great start"*, *"solid deck"*) and zero invented metrics.
+- [ ] Ends with an explicit verdict and <= 3 actionable pre-commit checks.

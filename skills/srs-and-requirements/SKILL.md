@@ -1,65 +1,68 @@
 ---
 name: srs-and-requirements
-description: "Write unambiguous technical Software Requirements Specifications (SRS / PRD) using EARS syntax (Ubiquitous, Event-driven, State-driven, Optional, Unwanted-behavior), explicit non-functional requirements, out-of-scope boundaries, and a traceable Acceptance & Verification Test Matrix. Use when turning a validated idea or prototype into build-ready engineering requirements and test criteria."
+description: "Write unambiguous, testable engineering requirements, technical PRDs, or Software Requirements Specifications ('turn this concept or prototype into formal requirements and acceptance tests', 'write an SRS / technical spec for R&D'). Enforces unambiguous trigger-response syntax, strips untestable adjectives without inventing numbers, surfaces conflicting stakeholder inputs, preserves compliance/source IDs, and builds a 100% traceable verification matrix."
 license: Apache-2.0
 ---
 
 # srs-and-requirements
 
-Turn a validated concept or prototype into **unambiguous, testable technical requirements** paired with an acceptance and verification test matrix — zero vague adjectives, zero hidden edge cases.
+Turn a validated concept or prototype into **unambiguous, testable engineering requirements** with full source traceability and a verification matrix — zero vague adjectives, zero silently papered-over conflicts, and zero invented NFR numbers.
 
 ## When to use / when not to use
 
-- **Use** when writing a Software Requirements Specification (SRS), technical PRD, acceptance criteria, non-functional requirements (NFRs), and verification/test matrix for R&D implementation.
-- **Do not use** for AI-model evaluation specs (use `ai-feature-spec` first), to compare system architectures (use `solution-architecture`), to split work into tracker tickets (use `backlog-and-epics`), or to red-team an unvalidated strategy (use `critical-review`).
+- **Use** when writing a technical PRD, Software Requirements Specification (SRS), acceptance criteria, non-functional requirements (NFRs), and verification/test matrix for R&D implementation.
+- **Do not use** to design an AI model's evaluation dataset first (use `ai-feature-spec`), to compare system architecture options (use `solution-architecture`), to slice approved requirements into sprint tickets (use `backlog-and-epics`), or to critique an unvalidated business plan (use `critical-review`).
 
 ## Inputs
 
-Ask for what is missing; **never invent** performance targets, legal standards, or error budgets:
+Ask for what is missing; **never invent** latency/throughput targets, retention windows, legal clauses, or error budgets:
 
-1. **Feature goal & context** — problem solved, target users/systems, and any prototype findings or architecture constraints.
-2. **Scope boundaries** — what is explicitly **in** vs. **out** of this release.
-3. **Constraints** — safety, regulatory, latency, platform, or backward-compatibility requirements.
+1. **Feature scope & upstream sources** — user/system notes, prototype findings, ticket/legal/compliance document IDs, and system boundaries.
+2. **In-scope vs Out-of-scope** — what ships in this increment vs explicit non-goals.
+3. **Hard constraints** — regulatory mandates, security/privacy rules, and *only* user-provided performance or platform constraints.
 
 ## Procedure
 
-1. **Lock Scope & Non-Goals first:**
-   - State the feature outcome in 2 sentences and list **3–5 explicit Non-Goals** so engineering and stakeholders share the exact boundary.
-2. **Write Functional Requirements in EARS Syntax (Alistair Mavin):**
-   Assign stable IDs (`REQ-001`, `REQ-002`, ...) using the five canonical EARS patterns:
+1. **Audit Inputs for Contradictions & Lock Non-Goals First (Hard Rule):**
+   - Scan all stakeholder notes for **conflicting rules** (e.g., one note asks for a fixed 08:00 daily digest while another says users pick their delivery time). **Never silently reconcile a conflict by inventing a default** — flag `[CONFLICT — owner decision required]` in the requirement row and list the exact choice in *Open Conflicts & TBDs*.
+   - State the feature goal in 2 sentences and list **3–5 explicit Non-Goals**.
+2. **Write Functional Requirements in EARS Syntax with Upstream Source IDs:**
+   Assign stable IDs (`REQ-001`, ...) and record the exact **Source ID** (e.g., `LEG-2026-114`, `SUP-904`, `Note-2` — never drop regulatory or legal reference codes!) using Alistair Mavin's five EARS patterns:
    - **Ubiquitous:** `The <system> shall <response>.`
    - **Event-driven:** `When <trigger>, the <system> shall <response>.`
    - **State-driven:** `While <state>, the <system> shall <response>.`
    - **Optional feature:** `Where <feature is enabled>, the <system> shall <response>.`
-   - **Unwanted behavior (mandatory — never skip!):** `If <fault/invalid input>, then the <system> shall <safe response>.`
-3. **Ban Untestable Words:**
-   - Reject vague terms (*"fast", "intuitive", "scalable", "robust", "user-friendly", "real-time"*). Replace every one with a measurable threshold (e.g., `p95 <= 250 ms`) or mark `[TBD — owner to confirm]` instead of guessing.
-4. **Specify Non-Functional Requirements (NFRs):**
-   - Cover only what applies: performance/latency, reliability/recovery, security/privacy, observability/logging, compatibility/migration.
-5. **Build the Traceable Acceptance & Verification Test Matrix:**
-   - Every `REQ-xxx` and `NFR-xxx` must map to at least one concrete test case covering **happy path, boundary/limit, and negative/fault behavior**, plus the verification method (`Automated Unit/Integration`, `Hardware/HIL`, `Manual Acceptance`).
+   - **Unwanted behavior (mandatory):** `If <fault, invalid input, opt-out, or dependency failure>, then the <system> shall <safe response>.`
+3. **Ban Vague Adjectives — Never Invent Replacement Numbers:**
+   - Strip untestable words (*"fast"*, *"real-time"*, *"scalable"*, *"intuitive"*, *"robust"*, *"seamless"*).
+   - Use **only** numeric thresholds explicitly present in the user's input. Whenever the input gives no number, write **`[TBD — owner to confirm target]`** — **never** guess a millisecond latency, RPS/minute rate, retry count, or day-retention window.
+4. **Specify Non-Functional Requirements (`NFR-001`, ...) with Source Traceability:**
+   - Cover applicable categories (latency, throughput, reliability, security/privacy/compliance, auditability), marking any unprovided metric `[TBD — owner to confirm target]` and preserving exact regulatory/policy IDs.
+5. **Build a Complete Traceable Verification Matrix:**
+   - Map **every** `REQ-xxx` and `NFR-xxx` (including Unwanted-Behavior and compliance rules) to at least one concrete test (`Happy`, `Boundary`, or `Fault/Negative`) with expected result and verification method (`Automated Integration/Unit`, `Fault Injection`, `Compliance/Manual Check`).
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep tight, structured, and reviewable (**under 1,100 words** for a feature SRS; never invent NFR latency/throughput numbers — mark `TBD (owner)` — surface conflicting inputs explicitly, and cite regulatory source IDs):
+Keep structured and reviewable (**under 1,050 words**):
 
-1. **Goal, Scope & Explicit Non-Goals**
-2. **Functional Requirements Table** (`ID | Pattern | EARS Requirement`) — must include Unwanted-Behavior rows
-3. **Non-Functional Requirements** (`NFR-ID | Category | Measurable Target`)
-4. **Acceptance & Verification Test Matrix** (`Test ID | Traces To | Scenario [Happy/Boundary/Fault] | Expected Result | Method`)
-5. **Open Questions / TBDs** (with owner)
+1. **Scope & Explicit Non-Goals**
+2. **Functional Requirements Table** (`ID | Pattern | Source | EARS Requirement`) — including mandatory `Unwanted` rows and any `[CONFLICT]` tags
+3. **Non-Functional & Compliance Requirements** (`NFR-ID | Category | Source | Target or [TBD]`)
+4. **Acceptance & Verification Test Matrix** (`Test ID | Traces To | Type [Happy/Boundary/Fault] | Expected Outcome | Method`)
+5. **Open Conflicts & `[TBD]` Decisions** (explicit contradictions + missing numeric thresholds with owner)
 
 ## What stays yours
 
-- Confirming every measurable NFR threshold, safety/compliance rule, and `[TBD]` with R&D and QA.
-- Reviewing scope and non-goals with engineering before tickets are created.
-- Approving final acceptance sign-off criteria before release.
+- Resolving flagged stakeholder conflicts and filling every `[TBD]` metric with R&D, Legal, and QA.
+- Confirming exact regulatory interpretations and compliance sign-off.
+- Approving the final SRS baseline before slicing sprint tickets.
 
 ## Checks
 
-- [ ] Every requirement uses EARS syntax with a unique `REQ-xxx` ID and active voice (`the <system> shall...`).
-- [ ] Unwanted-behavior / error-handling requirements (`If <fault>, then...`) are explicitly included.
-- [ ] Zero untestable adjectives (*fast, scalable, intuitive*) remain without a measurable target or `[TBD]`.
-- [ ] Every requirement traces to at least one test case in the Verification Matrix.
+- [ ] Every requirement uses active EARS syntax (`the <system> shall...`), has a unique ID, and cites its upstream `Source` (preserving exact legal/ticket IDs).
+- [ ] Unwanted-behavior / opt-out / failure requirements (`If..., then...`) are explicitly specified and tested.
+- [ ] Zero invented latency, throughput, retry, or retention numbers — every unprovided metric says `[TBD — owner to confirm target]`.
+- [ ] Conflicting stakeholder inputs are surfaced as explicit `[CONFLICT]` items, never silently resolved with a guessed default.
+- [ ] Every `REQ-xxx` and `NFR-xxx` traces to at least one row in the Verification Matrix.

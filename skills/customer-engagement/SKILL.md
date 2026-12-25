@@ -1,70 +1,69 @@
 ---
 name: customer-engagement
-description: "Turn mixed customer requests, escalations, and account notes into a structured evidence record, a multi-audience decision brief (R&D, sales, executives), and a customer-safe update without making unapproved commitments. Use when preparing for a customer call, renewal escalation, business review, or customer-safe communication around a customer request."
+description: "Prepare for a customer call, beta or pilot check-in, renewal escalation, QBR, or account request ('what should I tell them and what should I ask them?', 'draft a customer-safe reply', 'align sales, R&D, and leadership on this account'). Separates raw notes into verified vs inferred evidence, flags hidden stakeholder or compliance risks, and drafts consistent internal briefs and external messages with zero unapproved commitments."
 license: Apache-2.0
 ---
 
 # customer-engagement
 
-Turn noisy customer requests into one consistent evidence record, audience-specific briefs, and safe external communication.
+Turn noisy customer requests, pilot check-ins, and account escalations into one consistent evidence record, audience-specific briefs, and safe external communication.
 
 > **Data and agent reminder:** Use only an agent and model approved by you or your organisation for customer data. Keep customer records in your own workspace or CRM — never put real customer data into prototypes or public repositories.
 
 ## When to use / when not to use
 
-- **Use** when handling a customer request, renewal escalation, executive business review, beta-programme check-in, or preparing one decision for multiple audiences (customer, sales/CS, R&D, executives).
-- **Do not use** to stress-test a strategy or PRD (use `critical-review`), to re-sequence a full quarterly roadmap (use `roadmap-and-release-planning`), for multi-stakeholder internal alignment (use `stakeholder-alignment` if installed), or to explore product alternatives from scratch (use `idea-refinement` if installed).
+- **Use** when preparing for a customer call, beta/pilot check-in, renewal escalation, executive business review, or multi-audience update (customer, sales/CS, R&D, leadership) around an account.
+- **Do not use** to stress-test a draft strategy or launch plan (use `critical-review`), to sequence a full multi-account roadmap (use `roadmap-and-release-planning`), to synthesize 5+ multi-account feedback items (use `feedback-synthesis` if installed), or for purely internal cross-team decision rights (use `stakeholder-alignment` if installed).
 
 ## Inputs
 
 Ask for whatever is missing; **never invent** customer quotes, contract terms, dates, or engineering estimates:
 
-1. **Raw inputs** — customer email/notes, support tickets, sales/CS summary, and any R&D input.
-2. **Stakes & deadline** — renewal date, escalation urgency, or meeting date.
-3. **Target audiences** — who needs an output (e.g., customer, AE/CSM, R&D lead, VP/executive).
-4. **Known commitments or constraints** — existing roadmap commitments or SLAs that could be affected.
+1. **Raw inputs** — customer email/notes, survey responses, support tickets, sales/CS summary, and R&D/PR status.
+2. **Stakes & timing** — call date, pilot check-in, renewal window, or contractual/policy rules (e.g., beta terms, SLAs).
+3. **Target audiences** — who needs an output (customer, AE/CSM, R&D lead, executive).
+4. **Known constraints** — existing roadmap commitments, compliance rules, or unmerged fixes.
 
-If R&D has not verified feasibility yet, explicitly record that under **Unknowns** rather than guessing effort.
+If R&D has not verified feasibility or a fix is still *in code review / unmerged*, treat delivery timing as **Unknown** — never as ready to promise.
 
 ## Procedure
 
-1. **Build the Evidence Record first (separate signal from noise):**
-   Partition every claim into four buckets — never blend them:
-   - **Customer observed:** exact symptoms, workflows, or quotes directly from the customer or tickets.
-   - **Sales / CS inferred:** interpretations of urgency, competitor claims, or assumed solutions (e.g., "they need X by next month").
-   - **R&D verified:** confirmed technical facts, root causes, existing capabilities, and rough effort bounds.
-   - **Unknowns:** missing facts that would change the decision, plus the exact question that resolves each unknown.
-2. **Surface hidden conflicts and commitment traps:**
-   - Flag any gap between what the customer *observed* (the underlying problem) and what sales/the customer *prescribed* (a specific feature or date).
-   - Separate **internal target dates** from **external customer commitments**. An internal date must never appear in a customer-safe update without explicit human approval.
-3. **Draft the Multi-Audience Decision Brief:**
-   - **Decision requested:** one sentence naming the decision owner and deadline.
-   - **Options (2–3):** include at least one fast/low-regret option (e.g., configuration fix, workaround, or discovery call before committing build work) alongside the requested build option.
-   - **Trade-offs & displaced work:** explicitly name what slips if engineering takes this on.
-   - **Audience views (consistent commitments across all):**
-     - *R&D action:* concrete investigation or scoped spike, not vague "look into it."
-     - *Sales / CS guidance:* what can be said on the call, what must NOT be promised, and the discovery questions to ask.
-     - *Customer-safe update / call agenda:* acknowledges the observed problem, states concrete next steps and dates *only* for approved actions, and **never** implies an unapproved delivery quarter, month, or early-access window.
+1. **Build the 4-Bucket Evidence Record first (never blend buckets):**
+   - **Customer observed:** direct customer quotes, ticket symptoms, usage metrics, or survey verbatims (do not let an upbeat AE summary overwrite a mixed or negative verbatim).
+   - **Sales / CS inferred:** account urgency interpretations, expansion assumptions, or prescribed feature wishes.
+   - **R&D verified:** confirmed root causes, merged vs unmerged PR status, architectural limits, and verified workarounds.
+   - **Unknowns:** missing facts that could change the decision (e.g., departed customer champion/sponsor, unverified tenant scale, who owns sign-off now), paired with the exact discovery question to ask.
+2. **Flag Hidden Risks, Policy Breaches, and Commitment Traps:**
+   - Contrast what the customer *observed* against what sales/the customer *prescribed*.
+   - Flag **account & compliance risks** hidden in notes: departed pilot champion, live production/PII data used inside a non-production beta, or unverified security/schema assumptions.
+   - Enforce a hard wall between **internal engineering targets** and **external customer communication** — never leak target dates, months, quarters, or *"fixing next week"* promises for unmerged PRs.
+3. **Draft the Multi-Audience Decision Brief & Call Plan:**
+   - **Decision requested:** one line naming decision owner and deadline.
+   - **Options (2–3):** include at least one fast, low-regret option (config workaround, scoped diagnostic, or policy remediation) alongside any build option, naming displaced roadmap work.
+   - **Consistent audience views:**
+     - *R&D action:* concrete verification, PR merge gate, or scoped spike.
+     - *Sales / CS red lines & discovery questions:* what to say, what NOT to promise, and the top questions to ask on the call.
+     - *Customer-safe update / check-in agenda:* honest status on observed issues, approved next steps only, and zero unapproved calendar or relative dates (*"next month"*, *"end of quarter"*).
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Keep the entire response under **600 words** for brief-only prep, or under **900 words** when full customer email drafts or call scripts are requested (max 2–3 tight bullets per section):
+Keep under **600 words** for call/brief prep, or under **900 words** when full customer email drafts or call scripts are requested (max 2–3 tight bullets per sub-section):
 
-1. **Evidence Record** (4-part table or bullet list: Observed / Inferred / Verified / Unknowns)
-2. **Decision Brief** (Decision requested, 2–3 options with trade-offs, open risks)
-3. **Audience Actions** (R&D action, Sales/CS talking points & red lines, Customer-safe update)
+1. **Evidence Record** (`Customer Observed | Sales/CS Inferred | R&D Verified | Unknowns & Questions`)
+2. **Risks & Decision Brief** (key stakeholder/policy traps, decision requested, 2–3 options with displaced work)
+3. **Audience Views** (R&D action, Sales/CS talking points & red lines, Customer-safe update or call questions)
 
 ## What stays yours
 
-- Verifying every factual claim, ticket detail, and contract stake against your CRM/tracker.
-- Approving any external commitment, date, or scope statement before it is sent to the customer.
-- Deciding which trade-off to accept when existing roadmap commitments are at risk.
+- Verifying every factual claim, PR status, and contract/beta clause against your CRM and tracker.
+- Approving any external commitment, date, or scope statement before speaking or sending to the customer.
+- Deciding which roadmap trade-off to accept when capacity conflicts arise.
 
 ## Checks
 
-- [ ] Every claim is labelled as Observed, Inferred, Verified, or Unknown — nothing invented.
-- [ ] No internal target date or unapproved delivery promise appears in the customer-safe update.
-- [ ] Commitments are 100% consistent across the R&D, Sales/CS, and Customer views.
-- [ ] At least one concrete question is listed to resolve the highest-impact unknown on the next call.
+- [ ] Every claim is partitioned into Observed, Inferred, Verified, or Unknown — zero invented facts.
+- [ ] Unmerged PRs, departed champions, and policy/data-boundary breaches in the notes are explicitly surfaced.
+- [ ] Zero internal dates, quarters, months, or relative delivery promises appear in the customer-safe view.
+- [ ] Concrete discovery questions are ready for the customer call to resolve the highest-risk unknowns.

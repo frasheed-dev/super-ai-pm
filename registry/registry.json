@@ -91,7 +91,7 @@
         }
       ],
       "modifications": "Original skill covering evidence separation, multi-audience decision briefs, and customer-safe updates",
-      "lastReviewed": "2026-12-05"
+      "lastReviewed": "2026-12-25"
     },
     "critical-review": {
       "tier": "core",
@@ -112,7 +112,7 @@
         }
       ],
       "modifications": "Original skill combining red-team, pre-mortem, assumption inversion, and adversarial lenses",
-      "lastReviewed": "2026-12-05"
+      "lastReviewed": "2026-12-25"
     },
     "roadmap-and-release-planning": {
       "tier": "core",
@@ -133,7 +133,7 @@
         }
       ],
       "modifications": "Original skill covering outcome roadmaps, Now/Next/Later, lightweight prioritisation, and customer-safe views",
-      "lastReviewed": "2026-12-05"
+      "lastReviewed": "2026-12-25"
     },
     "ai-feature-spec": {
       "tier": "core",
@@ -150,7 +150,7 @@
         }
       ],
       "modifications": "Original evaluation-first AI feature specification capability with adversarial cases, refusal boundaries, post-launch rollback, and never-invent-numbers discipline",
-      "lastReviewed": "2026-12-08"
+      "lastReviewed": "2026-12-25"
     },
     "prototype-building": {
       "tier": "core",
@@ -171,7 +171,7 @@
         }
       ],
       "modifications": "Original skill covering spike-first and thin-slice build loops, prototype safety, and handoff notes",
-      "lastReviewed": "2026-12-05"
+      "lastReviewed": "2026-12-25"
     },
     "solution-architecture": {
       "tier": "core",
@@ -196,7 +196,7 @@
         }
       ],
       "modifications": "Original skill covering C4 boundaries, architecture trade-offs, failure modes, lightweight ADRs, Mermaid default, and optional diagram-design handoff",
-      "lastReviewed": "2026-12-07"
+      "lastReviewed": "2026-12-25"
     },
     "srs-and-requirements": {
       "tier": "core",
@@ -221,7 +221,7 @@
         }
       ],
       "modifications": "Original skill using EARS syntax, banning untestable adjectives, and requiring a traceable acceptance and verification test matrix",
-      "lastReviewed": "2026-12-07"
+      "lastReviewed": "2026-12-25"
     },
     "backlog-and-epics": {
       "tier": "core",
@@ -238,7 +238,7 @@
         }
       ],
       "modifications": "Original skill enforcing vertical slicing, INVEST readiness, risk-first sequencing, and traceable acceptance criteria for R&D tickets",
-      "lastReviewed": "2026-12-07"
+      "lastReviewed": "2026-12-25"
     },
     "executive-communication": {
       "tier": "core",
@@ -259,7 +259,7 @@
         }
       ],
       "modifications": "Original skill using Pyramid Principle / BLUF framing under 400 words for executive visibility, R&D execution proof, and explicit decisions",
-      "lastReviewed": "2026-12-07"
+      "lastReviewed": "2026-12-25"
     },
     "user-documentation": {
       "tier": "core",
@@ -284,7 +284,7 @@
         }
       ],
       "modifications": "Original skill enforcing strict Diataxis mode separation, verified examples, and user-impact release notes",
-      "lastReviewed": "2026-12-07"
+      "lastReviewed": "2026-12-25"
     },
     "idea-refinement": {
       "tier": "optional",
@@ -305,7 +305,7 @@
         }
       ],
       "modifications": "Original capability enforcing user-hypothesis-first, three orthogonal options (including no-new-feature), and separate diverge/converge turns",
-      "lastReviewed": "2026-12-08"
+      "lastReviewed": "2026-12-25"
     },
     "product-strategy": {
       "tier": "optional",
@@ -326,7 +326,7 @@
         }
       ],
       "modifications": "Original capability framing multi-quarter strategic bets with explicit not-doing choices, leading signals, and falsifiable kill/pivot criteria",
-      "lastReviewed": "2026-12-08"
+      "lastReviewed": "2026-12-25"
     },
     "stakeholder-alignment": {
       "tier": "optional",
@@ -343,7 +343,7 @@
         }
       ],
       "modifications": "Original capability covering internal stakeholder incentive maps, RAPID decision rights, pre-wiring sequences, and escalation points",
-      "lastReviewed": "2026-12-08"
+      "lastReviewed": "2026-12-25"
     },
     "feedback-synthesis": {
       "tier": "optional",
@@ -360,7 +360,7 @@
         }
       ],
       "modifications": "Original capability for evidence-weighted theme clustering across feedback batches with unique-source counts and selection-bias checks",
-      "lastReviewed": "2026-12-08"
+      "lastReviewed": "2026-12-25"
     },
     "presentation-storyline": {
       "tier": "optional",
@@ -377,7 +377,7 @@
         }
       ],
       "modifications": "Original capability structuring decks into assertion-evidence storylines, speaker notes, tough Q&A, and optional diagram-design handoff",
-      "lastReviewed": "2026-12-08"
+      "lastReviewed": "2026-12-25"
     }
   },
   "packs": {

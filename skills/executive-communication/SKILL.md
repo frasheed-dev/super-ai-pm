@@ -1,60 +1,59 @@
 ---
 name: executive-communication
-description: "Draft crisp, high-visibility executive summaries, feature-impact briefs, status updates, and leadership escalation notes using the Pyramid Principle (BLUF: answer first, 3 pillars, explicit ask/decision) to communicate product leadership, R&D execution, and customer impact. Use when briefing VPs, executives, or senior leadership."
+description: "Write a crisp 1-page executive summary, VP/leadership status update, escalation memo, or feature-impact readout ('brief my VP on this slip or decision', 'turn these messy project notes into a leadership update', 'draft an executive escalation'). Leads with the bottom-line answer, honest RAG status, 3 outcome pillars, and a binary time-bound decision ask."
 license: Apache-2.0
 ---
 
 # executive-communication
 
-Write **one-page, answer-first executive briefs** that surface decisions, trade-offs, R&D execution proof, and customer impact — never chronological activity logs or buried asks.
+Write **one-page, answer-first executive briefs** that surface decisions, honest status, customer/business impact, and R&D execution proof in under 60 seconds of reading — never chronological activity diaries or buried asks.
 
 ## When to use / when not to use
 
-- **Use** when writing an executive summary, VP/C-level status update, feature-impact brief, promotion/visibility readout, or leadership escalation memo.
-- **Do not use** for customer-facing updates or multi-audience account briefs (use `customer-engagement`), for full quarterly roadmap sequencing (use `roadmap-and-release-planning`), or to stress-test a flawed plan first (use `critical-review`).
+- **Use** when drafting an executive summary, VP/C-level status readout, leadership escalation memo, decision brief for senior management, or feature-impact summary.
+- **Do not use** for external customer updates or multi-audience account call prep (use `customer-engagement`), for multi-slide presentation outlines (use `presentation-storyline` if installed), for full quarterly capacity sequencing (use `roadmap-and-release-planning`), or to red-team a weak plan first (use `critical-review`).
 
 ## Inputs
 
-Ask for what is missing; **never invent** revenue numbers, customer quotes, dates, or status colors:
+Ask for what is missing; **never invent** ARR/revenue figures, percentages, customer quotes, dates, or status colors:
 
-1. **Audience & goal** — who is reading (VP Eng, VP Product, GM, Exec Staff) and what you want from them (**Inform**, **Approve**, **Unblock**, or **Decide**).
-2. **Core facts** — current status (`Green / Yellow / Red`), verified milestones/metrics, customer proof, and key risks or trade-offs.
-3. **Deadline** — when any decision or unblock is needed.
+1. **Reader & objective** — who is reading (VP Eng, VP Product, GM, CFO, Exec Staff) and whether you need them to **Decide**, **Approve**, **Unblock**, or **Note (FYI)**.
+2. **Verified facts & risks** — real delivery status (`Green / Yellow / Red`), shipped proof, customer/revenue stakes, and what breaks or slips under each option.
+3. **Decision deadline** — exact date/time by which inaction causes a concrete consequence.
 
 ## Procedure
 
-1. **Lead with the Bottom Line Up Front (Minto Pyramid Principle):**
-   - First 2–3 sentences must state: (a) the headline outcome or recommendation, (b) current status (`Green / Yellow / Red`), and (c) the **exact decision or action requested** (with owner and deadline). If it is FYI-only, say `FYI — no decision needed` in line 1.
-2. **Support with at Most 3 Sharp Pillars:**
-   - Structure evidence around **outcomes and impact**, never a diary of tasks:
-     - **Customer / Business Impact:** verified customer adoption, deal/renewal impact, or problem solved.
-     - **Execution & R&D Proof:** concrete milestones shipped, risks retired, or cross-team alignment achieved.
-     - **Trade-Offs / Risks & Mitigation:** what is at risk, what is displaced, and the concrete mitigation with owner.
-3. **Make Every Ask Binary and Time-Bound:**
-   - Replace vague asks (*"thoughts?"*, *"alignment needed"*) with explicit choices (*"Approve Option B by Thursday 17:00 so R&D can lock Q3 scope"*).
-4. **Cut ruthlessly:**
-   - Strip internal implementation jargon, ticket IDs, and defensive backstory. Every sentence must earn its space for a 60-second executive scan.
+1. **Put the Bottom Line Up Front (First 3 Lines):**
+   - State immediately: (a) **Honest Status** (`Green / Yellow / Red` — never report "watermelon" Green/Yellow when a hard deadline or key account is at critical risk), (b) the **headline outcome or recommended option**, and (c) the **exact binary/concrete ask, decision owner, and deadline** (or `FYI — no action required`).
+2. **Organise Evidence into 3 Outcome Pillars (Not a Work Diary):**
+   - **Business & Customer Stakes:** verified account/revenue impact, contractual or compliance exposure, or user outcome achieved.
+   - **R&D Execution & Ground Truth:** what is proven/shipped vs what is blocked and why (plain English, zero internal ticket noise).
+   - **Trade-Offs & Risk Mitigation:** explicit cost of each option — including what slips if leadership picks the expedited path — plus owner-assigned mitigation.
+3. **Make the Decision Frictionless:**
+   - If asking for a decision, compare **2–3 concrete options** (marking one **Recommended**) with clear cost/impact trade-offs and state the default consequence if no decision arrives by the deadline.
+4. **Edit Ruthlessly for a 60-Second Scan:**
+   - Strip defensive chronological backstory, internal PR/Jira IDs, and vague asks (*"thoughts?"*, *"seeking alignment"*).
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Strictly **<= 1 page (under 500 words)**; max 2–3 crisp bullets per pillar:
+Strictly **under 450 words** total (max 2–3 tight bullets per pillar):
 
-1. **BLUF / Headline** (Status + Recommendation + Explicit Ask/Deadline)
-2. **Key Impact & Evidence** (3 tight bullets: Customer/Business, Execution, Risks/Trade-Offs)
-3. **Options & Decision Table** *(only if a decision is requested — 2–3 rows max)*
-4. **Next Milestone** (1 line: next verified checkpoint + date only if confirmed)
+1. **BLUF Header** (`Status [Green/Yellow/Red]` · **Recommendation** · **Decision / Unblock Requested + Owner + Deadline**)
+2. **3-Pillar Situation & Impact** (Business/Customer Stakes · Execution Ground Truth · Risks & Displaced Work)
+3. **Decision Options Table** *(include when a decision/approval is needed: `Option | Outcome | Cost / What Slips`)*
+4. **Next Verified Checkpoint** (1 line: owner + confirmed checkpoint)
 
 ## What stays yours
 
-- Verifying every metric, customer claim, status color, and date before sending.
-- Calibrating political tone and deciding what sensitive context belongs verbally vs. in writing.
-- Owning the final recommendation and any executive commitment.
+- Verifying every financial number, customer stake, status color, and deadline before sending.
+- Judging organisational tone and what sensitive context should be briefed live 1:1 first (see `stakeholder-alignment` if installed).
+- Owning the recommendation and executing the committed follow-up.
 
 ## Checks
 
-- [ ] A busy executive gets the full point and required decision in the **first 3 lines** (under 15 seconds).
-- [ ] Framed around **outcomes, customer impact, and execution proof** — not an activity diary.
-- [ ] Status (`Green / Yellow / Red`) matches the stated risks (no "watermelon" green-outside/red-inside reporting).
-- [ ] Under 400 words; zero invented metrics or unverified claims.
+- [ ] A time-starved executive gets the honest status, recommendation, and exact ask/deadline in the **first 3 lines**.
+- [ ] Status color matches actual risk severity (zero "watermelon" reporting).
+- [ ] Framed around business impact, trade-offs, and displaced work — zero chronological task logs or internal ticket IDs.
+- [ ] Strictly under 450 words with zero invented numbers, quotes, or dates.

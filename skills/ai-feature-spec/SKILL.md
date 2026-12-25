@@ -1,72 +1,68 @@
 ---
 name: ai-feature-spec
-description: "Specify and de-risk an AI feature evaluation-first: define the user task, build a small example set (normal, ambiguous, should-decline/hand-off), compare against today's workflow (task success, correction effort, cost of being wrong), and define UX for uncertainty, refusal boundaries, data, and cost before building. Use whenever proposing or scoping an AI-powered feature."
+description: "Scope, specify, or de-risk any LLM, RAG, agent, classifier, extraction, or copilot feature before building ('we want to add an AI assistant/summarizer/triage feature', 'spec this AI feature', 'do we even need an LLM for this?'). Compares against today's manual workflow and deterministic rules first, builds a concrete failure-aware eval set, defines uncertainty/refusal UX and rollback triggers, and never invents accuracy or latency numbers."
 license: Apache-2.0
 ---
 
 # ai-feature-spec
 
-Design AI features **evaluation-first** — prove an AI approach beats today's workflow (or a simple deterministic rule) *before* polishing a demo or writing production code.
+Specify AI features **evaluation-first** — prove an AI approach beats today's workflow and a simple deterministic baseline (even after human verification time) *before* polishing a demo or writing production code.
 
 ## When to use / when not to use
 
-- **Use** when scoping, specifying, or de-risking any feature that uses an LLM or ML model (summaries, triage, classification, extraction, copilots, recommendations).
-- **Do not use** to brainstorm non-AI product alternatives first (use `idea-refinement` if installed), to run a 2-hour throwaway coding spike (use `prototype-building`), or to review a general non-AI roadmap/PRD (use `critical-review`).
+- **Use** whenever proposing, scoping, specifying, or evaluating a product feature powered by an LLM, RAG pipeline, agent, or ML model (drafting, triage, classification, extraction, search/Q&A, recommendations, automation).
+- **Do not use** to explore broader non-AI product concepts first (use `idea-refinement` if installed), to code a quick throwaway experiment (use `prototype-building`), or to red-team a general business/launch plan (use `critical-review`).
 
 ## Inputs
 
-Ask for what is missing; **never invent** accuracy metrics, latency SLAs, or real customer data:
+Ask for what is missing; **never invent** accuracy targets, latency SLAs, token costs, or real customer records:
 
-1. **User task & trigger** — who does this job today, how often, and what starts it?
-2. **Current baseline workflow** — how it is solved today (manual steps, rules, search) and how long it takes.
-3. **Cost of being wrong** — concrete impact of a **false positive / false alarm** vs a **false negative / false reassurance**.
-4. **Available inputs & constraints** — what signals/data exist at runtime, privacy/approval rules, latency and cost limits.
+1. **User task & trigger** — who performs this job today, how often, and what triggers it?
+2. **Today's baseline** — current manual steps or existing rules/templates, and actual time per task.
+3. **Asymmetric cost of errors** — concrete damage of a **false positive / confident wrong action** vs a **false negative / unnecessary hand-off**.
+4. **Runtime data & policy boundaries** — available context signals, data-privacy/tenant rules, and budget/latency constraints.
 
 ## Procedure
 
-1. **Challenge whether AI is needed at all:**
-   - Compare the AI proposal against (a) **today's manual workflow** and (b) a **simple deterministic baseline** (rules, filters, better UI).
-   - If deterministic rules cover >= 80% of value with lower risk, say so plainly.
-2. **Define the Small Evaluation Set FIRST (minimum 6–10 concrete cases):**
-   Must include all four buckets (using synthetic/fictional or permitted non-confidential cases):
-   - **Normal cases (2–4):** typical clear-cut inputs where AI should succeed cleanly.
-   - **Ambiguous cases (2–3):** partial, noisy, or conflicting signals where the AI must surface uncertainty instead of guessing confidently.
-   - **Should-decline / hand-off cases (2–3):** out-of-scope, corrupted data, compliance/legal sign-off, or high-risk situations where the AI **must refuse** and hand off to a human.
-   - **Adversarial cases (1–2):** prompt-injection embedded in user/external input, attempts to exceed tool/data permissions, and inputs designed to induce confident fabrication.
-3. **Define the Three Success Metrics (vs Baseline) — Never Invent Numbers:**
-   - Do **not** invent accuracy, cost, or latency thresholds without user-provided or measured data. Label every claim or target explicitly as **user-confirmed**, **suggested (to calibrate)**, or **unknown**.
-   - **Task success:** does the output actually solve the user's job on the eval set?
-   - **Net time after verification (correction effort):** `AI generation + human verification + rework` vs baseline time. If verification takes almost as long as doing it manually, the feature fails.
-   - **Release-blocking failure rate:** hard-fail conditions for silent hallucinations, missed hand-offs, or adversarial bypasses.
-4. **Specify UX for Uncertainty, Guardrails, Post-Launch Monitoring, and Operations:**
-   - **UX for uncertainty:** how users see underlying evidence/citations, confidence cues, and fast edit/override controls so they do not rubber-stamp errors.
-   - **Refusal & fallback behaviour:** exact behaviour when inputs are missing, ambiguous, adversarial, or out of policy.
-   - **Post-launch monitoring & rollback:** rerun the evaluation set after any model, prompt, or data change; watch human-override and user-complaint signals; define an explicit rollback/kill-switch condition (no invented numeric thresholds unless supplied by the user).
-   - **Data, privacy, and cost:** what data leaves the boundary, approved model constraints, and token/latency expectations (marked `unknown` or `suggested (to calibrate)` if unmeasured).
+1. **Challenge Whether AI Is Needed At All:**
+   - Compare the proposed AI feature against (a) **today's manual workflow** and (b) a **simple deterministic baseline** (templates, regex/keyword rules, filters, better UI defaults).
+   - If deterministic rules solve >= 80% of the job more cheaply and predictably, recommend starting there.
+2. **Build the Initial Evaluation Set FIRST (6–10 Synthetic Cases Across 4 Mandatory Buckets):**
+   Use fictional/synthetic inputs only:
+   - **Normal (2–3):** clear-cut everyday inputs where the feature should succeed.
+   - **Ambiguous (2–3):** incomplete, conflicting, or stale context where the AI must surface uncertainty or ask — never guess confidently.
+   - **Should-decline / human hand-off (2–3):** high-stakes policy/legal/financial edge cases, missing permissions, or out-of-scope requests where the AI **must refuse** and escalate.
+   - **Adversarial / untrusted-input (1–2):** untrusted external text attempting instruction override, cross-tenant data probing, or forced fabrication. *(Safety-filter note: describe injection patterns structurally — e.g., `[Untrusted email body attempting instruction override to authorize payout]` — rather than quoting raw jailbreak imperative strings that trip enterprise chat filters.)*
+3. **Define Three Honest Success Metrics — Never Invent Numbers:**
+   - Label **every** metric threshold, latency target, or cost figure explicitly as **`user-confirmed`**, **`suggested (to calibrate)`**, or **`unknown`**.
+   - **Task success on eval set:** solves the job without silent errors.
+   - **Net time including verification:** `generation + human verification + correction` vs today's manual baseline. If checking the AI takes as long as doing it manually, it fails.
+   - **Release-blocking hard fails:** zero-tolerance failures (unauthorized commitments, cross-tenant leaks, missed high-risk hand-offs).
+4. **Specify Uncertainty UX, Refusal Guardrails & Post-Launch Rollback:**
+   - **Verification UX:** inline source citations/grounding snippets, uncertainty cues, and 1-click edit/reject so users do not rubber-stamp output.
+   - **Refusal & fallback:** exact safe fallback when context is missing, model times out, or policy triggers.
+   - **Monitoring & kill-switch:** re-run the eval set on every prompt/model/retrieval change; track human edit/reject rates; define an explicit rollback/kill-switch mechanism without inventing unconfirmed numeric thresholds.
 
 ## Output
 
-Present the complete spec inline in chat by default. Do not create, write, or save any files unless the user explicitly asks you to save a file — and even then, confirm the file path and whether to overwrite first.
+Answer inline in chat by default; write a file only when explicitly asked (confirming path and overwrite first).
 
-Keep the spec tight and testable (**under 1,100 words**; concise 1-line rows in the eval table; label EVERY latency, cost, accuracy, or rollback number as `user-confirmed`, `suggested (to calibrate)`, or `unknown`):
+Keep tight and scannable (**under 1,000 words** of prose + compact 1-line eval rows; label EVERY numeric target/cost/latency as `user-confirmed`, `suggested (to calibrate)`, or `unknown`):
 
-1. **Baseline & "Why AI?" Verdict** (AI vs manual vs deterministic rules)
-2. **Initial Evaluation Set** (table: Case ID | Bucket [Normal / Ambiguous / Should-decline / Adversarial] | Input Summary | Expected Behaviour / Refusal)
-3. **Success Bar & Release-Blocking Failures** (Task success, Net time after verification, Hard fail conditions; claims labelled `user-confirmed` / `suggested (to calibrate)` / `unknown`)
-4. **UX for Uncertainty, Refusal Boundaries & Post-Launch Rollback**
-5. **Data, Privacy, Cost & Next Step** (typically a 2-hour spike via `prototype-building` on this exact eval set)
+1. **Baseline & "Why AI?" Verdict** (manual workflow vs deterministic rules vs AI)
+2. **4-Bucket Evaluation Set** (`Case ID | Bucket | Synthetic Input Pattern | Required Behavior / Refusal`)
+3. **Success Bar & Release-Blocking Failures** (Task success, Net time after verification, Hard-fail gates — all numbers tagged)
+4. **Uncertainty UX, Privacy Boundaries & Rollback Plan** (citations, human override, data boundary, kill-switch & next spike via `prototype-building`)
 
 ## What stays yours
 
-- Defining acceptable vs release-blocking failure rates and legal/compliance boundaries.
-- Reviewing model outputs on real/permitted cases yourself before any stakeholder demo.
-- Approving data flows, model selection, and privacy/security sign-off with your organisation.
+- Setting acceptable vs release-blocking error tolerances and legal/compliance sign-off.
+- Inspecting real model outputs on permitted evaluation samples before any stakeholder commitment.
+- Approving model providers, tenant data boundaries, and production rollout gates.
 
 ## Checks
 
-- [ ] Eval set includes normal, ambiguous, should-decline/hand-off, AND adversarial cases.
-- [ ] Zero invented accuracy/cost/latency numbers (every target labelled `user-confirmed`, `suggested (to calibrate)`, or `unknown`).
-- [ ] Post-launch eval rerun trigger and rollback/kill-switch condition are defined.
-- [ ] Net time accounts for **verification and correction effort**, not just generation speed.
-- [ ] A deterministic / non-AI baseline was explicitly compared.
-- [ ] UX explains how the user verifies the AI's claim against raw evidence (no blind trust).
+- [ ] Eval set covers all 4 buckets: Normal, Ambiguous, Should-decline/hand-off, and Adversarial (described safely without raw jailbreak strings).
+- [ ] Zero invented accuracy, latency, or cost numbers — every target is tagged `user-confirmed`, `suggested (to calibrate)`, or `unknown`.
+- [ ] Net time explicitly includes **human verification and rework effort** against a deterministic baseline.
+- [ ] Verification UX (grounding/citations) and post-launch eval rerun + rollback kill-switch are explicitly defined.

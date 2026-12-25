@@ -1,64 +1,62 @@
 ---
 name: user-documentation
-description: "Write clear, structured user guides, tutorials, how-to guides, technical reference docs (Diátaxis framework), and customer-facing release notes from a feature spec, prototype, or codebase. Use when documenting a feature or preparing release notes for users and customers."
+description: "Write clear user guides, setup walkthroughs, quickstart tutorials, task how-to guides, CLI/API reference docs, README guides, or customer-facing release notes ('write a walkthrough or setup guide for this feature/repo', 'document this CLI/config', 'draft customer release notes from these engineering notes'). Separates doc modes cleanly, warns BEFORE irreversible steps, tags unverified UI/flags with [VERIFY BEFORE PUBLISH], and strips unreleased flags, internal codenames, and Jira/ticket IDs."
 license: Apache-2.0
 ---
 
 # user-documentation
 
-Produce accurate, user-centered documentation and release notes using **Diátaxis** — strictly separating learning, task execution, reference, and explanation so users find answers fast without wading through mixed prose.
+Produce accurate, scannable user documentation, walkthroughs, and release notes — keeping each document focused on one user job, placing irreversible warnings *before* the user clicks, and stripping internal engineering noise.
 
 ## When to use / when not to use
 
-- **Use** when drafting a user guide, quickstart tutorial, task how-to guide, CLI/API/config reference, troubleshooting guide, or customer-facing release notes.
-- **Do not use** to write internal engineering requirements (use `srs-and-requirements`), internal executive updates (use `executive-communication`), or account-specific escalation emails (use `customer-engagement`).
+- **Use** when writing a setup guide, technical walkthrough, quickstart tutorial, task how-to guide, CLI/API/config reference, README usage guide, troubleshooting section, or customer-facing release notes.
+- **Do not use** to specify internal engineering requirements (use `srs-and-requirements`), to brief internal executives on project status (use `executive-communication`), or to draft a single-account escalation reply (use `customer-engagement`).
 
 ## Inputs
 
-Ask for what is missing; **never invent** CLI flags, UI labels, config keys, or supported versions:
+Ask for what is missing; **never invent** CLI flags, UI menu paths, config keys, IdP/platform support, or version numbers:
 
-1. **Document type & audience** — Tutorial, How-to Guide, Reference, Explanation, or Release Notes; who the user is (end user, admin, developer).
-2. **Source of truth** — feature spec, codebase/CLI help output, UI flow, or verified changelog entries.
-3. **Prerequisites & limitations** — required versions, permissions, known caveats, or breaking changes.
+1. **Document goal & audience** — Quickstart Tutorial, Task How-To, Technical Walkthrough, Reference, or Customer Release Notes; target reader (end user, admin, developer).
+2. **Ground-truth source** — codebase, CLI `--help`, verified UI steps, or engineering changelog notes.
+3. **Boundaries & caveats** — tested vs untested integrations/platforms, feature-flagged items, and irreversible steps (e.g., one-time secrets).
 
 ## Procedure
 
-1. **Pick ONE Diátaxis Mode per Document (Never Mix Modes):**
-   - **Tutorial (learning-oriented):** one concrete, end-to-end first win in <= 5 minutes; minimal theory.
-   - **How-to Guide (goal-oriented):** numbered steps to solve one specific real-world task; assumes basic familiarity.
-   - **Reference (information-oriented):** dry, exact tables of flags, endpoints, config keys, defaults, and exit codes — zero narrative fluff.
-   - **Explanation (understanding-oriented):** architecture, concepts, and trade-offs ("why it works this way").
-   - **Release Notes (value-oriented):** group by **New / Improved / Fixed / Breaking Changes** framed in **user outcomes** — never a raw git commit log.
-2. **Ground Every Example, Command, and Release Scope (Hard Rules):**
-   - **Never document unreleased or feature-flagged settings** in customer-facing guides or Reference tables — omit them completely (if needed, add a single internal note at the bottom under *Excluded Unreleased Items* so the PM knows it was held back).
-   - Every command, config snippet, permission, or UI path must come from the provided source of truth. Any unverified claim, role, or step **must** carry the literal inline tag `[VERIFY BEFORE PUBLISH]` (never paraphrase the tag).
-   - Use **fictional/synthetic values** (`example.com`, `demo-tenant`) — never real customer data or tokens.
-3. **Include Prerequisites, Expected Output, and Troubleshooting:**
-   - For Tutorials and How-to Guides, show what **success looks like** (expected output/state) and the **2–3 most common errors + fixes**.
-4. **Edit for Scannability:**
-   - Active voice, second person (*"Run..."*, *"Configure..."*), short sentences, tables for options, and zero marketing superlatives (*"seamlessly", "effortlessly"*).
+1. **Choose ONE Document Mode per Guide (Never Blur Modes):**
+   - **Tutorial / Quickstart:** one end-to-end first win in <= 5 minutes; zero digressions.
+   - **How-To / Setup Guide:** numbered steps to complete one real task (e.g., configuring SSO), with inline pitfall guards right where mistakes happen.
+   - **Reference:** exact tables of flags, config keys, defaults, types, and error codes — zero marketing prose.
+   - **Explanation / Technical Walkthrough:** system mental model, data flow, and *"why it works this way"*.
+   - **Customer-Facing Release Notes:** grouped by **New / Improved / Fixed / Breaking Changes** framed around **user value and required action** — never raw commit logs.
+2. **Enforce Grounding, Pre-Action Warnings & External Hygiene (HARD RULES):**
+   - **Warn BEFORE irreversible or trap-prone actions:** Any one-time secret display (*"Copy the Client Secret immediately before closing — it is shown only once"*), destructive step, or strict syntax trap (e.g., *"Do not add a trailing `/` to the Callback URL or login fails with `Error 400: redirect_uri_mismatch`"*) **must appear BEFORE or directly inside that exact action step** — never after the user has already clicked *Generate / Save*, and never buried only at the bottom.
+   - **Strip internal engineering identifiers:** **Never** include internal project codenames (*"Project Kestrel"*), **internal Jira/tracker ticket IDs** (`AUTH-1142`, `ENG-204`), internal PR numbers, or unreleased/feature-flagged settings in customer-facing guides, Reference tables, or Release Notes (unless documenting a public open-source repo's public issue numbers when explicitly requested). If you hold back an unreleased flag, note it briefly at the very end under an `[Internal Author Note — Remove Before Publish]` line.
+   - **Never claim untested third-party/platform support:** If an integration (e.g., Ping Identity) is untested, state clearly which providers *are* supported and tested rather than implying broad compatibility.
+   - **Tag unverified UI/flags literally:** Every unconfirmed UI label, renamed menu, role, or flag must carry the exact literal inline tag **`[VERIFY BEFORE PUBLISH]`** (never paraphrase the tag).
+   - Use **synthetic placeholder values** (`sso.example.com`, `demo-tenant`) — never real customer domains or secrets.
+3. **Show Expected Verification & Top Pitfalls:**
+   - Tell the reader exactly how to verify the setup worked and list 2–3 symptom -> cause -> fix rows.
 
 ## Output
 
 Answer in chat by default; save a file only when asked, after confirming the path and whether to overwrite.
 
-Clean, publish-ready Markdown (**under 800 words** per guide unless writing a full API reference):
+Clean, publish-ready Markdown (**under 800 words** per guide unless a full multi-endpoint Reference is requested):
 
-1. **Title & 1-sentence purpose** (who this is for and what it achieves)
-2. **Prerequisites** (versions, permissions, setup)
-3. **Core Content** (strictly following the chosen Diátaxis mode or Release Notes structure)
-4. **Expected Result & Common Pitfalls** (where applicable)
+1. **Title, Purpose & Supported Scope** (who it's for + tested platforms/prerequisites)
+2. **Core Guide or Release Notes** (one clean mode, pre-action warnings *before* trigger clicks, `[VERIFY BEFORE PUBLISH]` on unconfirmed labels, zero internal ticket IDs or codenames)
+3. **Verify Success & Troubleshooting** (`Symptom / Error Code | Cause | Fix`)
 
 ## What stays yours
 
-- Running every command, code snippet, and UI step against the actual build before publishing.
-- Confirming breaking changes, deprecation timelines, and supported-version matrices.
-- Approving customer-facing release notes before external distribution.
+- Verifying every `[VERIFY BEFORE PUBLISH]` label, command, and UI path against the live release build.
+- Confirming supported third-party versions, breaking changes, and deprecation dates.
+- Removing any bottom `[Internal Author Note]` and approving external publication.
 
 ## Checks
 
-- [ ] Document stays strictly within **one** Diátaxis mode (or Release Notes format) without mixing theory into steps.
-- [ ] Zero invented flags, UI paths, endpoints, or marketing fluff.
-- [ ] Zero unreleased or feature-flagged settings appear in customer guides or Reference tables.
-- [ ] All examples use synthetic/fictional data; every unverified detail carries the literal tag `[VERIFY BEFORE PUBLISH]`.
-- [ ] Release notes explain **user impact**, not internal code/PR changes.
+- [ ] Stays strictly within **one** Diátaxis mode (or Release Notes structure) with active, fluff-free prose.
+- [ ] One-time secret warnings and formatting pitfalls (with exact error symptoms) appear **before** or **at** the action step, never after clicking.
+- [ ] Zero unreleased/feature-flagged items, zero internal codenames, and **zero internal Jira/ticket IDs** leak into customer-facing text or release notes.
+- [ ] Untested providers/platforms are never claimed as supported, and every unverified UI/config detail carries the literal tag `[VERIFY BEFORE PUBLISH]`.
