@@ -220,7 +220,7 @@ wheels = [
 
 [[package]]
 name = "super-ai-pm"
-version = "0.1.0a0"
+version = "0.2.0"
 source = { editable = "." }
 
 [package.optional-dependencies]

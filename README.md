@@ -48,7 +48,7 @@ uv run ai-pm install --target <copilot|antigravity|opencode> --tier all # 10 Cor
 
 Alternative via Node.js 22.20+: `npx skills add frasheed-dev/super-ai-pm -g --copy`
 
-> **`v0.1.0`:** early release; 2 capabilities approved (self-reviewed), 13 candidates; evidence is self-reviewed on free/lite models. Candidates install by default with a warning banner; pass `--approved-only` to opt out.
+> **`v0.2.0`:** 2 capabilities approved (self-reviewed), 13 candidates; all 15 capabilities updated for natural-language auto-triggering and hold-out guardrails (evidence in `evals/RESULTS.md` is self-reviewed on free/lite models; fresh post-upgrade hold-outs pending). Candidates install by default with a warning banner; pass `--approved-only` to opt out.
 
 ## Using Without an IDE (Standalone Chat Apps)
 

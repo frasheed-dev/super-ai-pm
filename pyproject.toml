@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "super-ai-pm"
-version = "0.1.0a0"
+version = "0.2.0"
 description = "Curated, agent-agnostic capabilities and local-only tools for AI Product Engineering"
 readme = "README.md"
 license = "Apache-2.0"
