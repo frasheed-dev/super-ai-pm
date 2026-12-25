@@ -1,4 +1,4 @@
-![super-ai-pm — AI capabilities for the full product engineering loop](docs/assets/banner.jpg)
+![super-ai-pm — AI capabilities for the full product engineering loop](docs/assets/banner.gif)
 
 # super-ai-pm
 
@@ -16,14 +16,14 @@ Senior and principal product engineers, product managers, and product owners in 
 |---|---|---|
 | [`customer-engagement`](skills/customer-engagement/SKILL.md) | 4-bucket evidence record (observed/inferred/verified/unknowns), multi-audience decision brief, checks for customer-safe updates without unapproved dates | `approved` |
 | [`critical-review`](skills/critical-review/SKILL.md) | Assumption inversion, Top 3 pre-mortem failure chains, 4 adversarial lenses, <=3 cheap de-risking tests | `candidate` |
-| [`solution-architecture`](skills/solution-architecture/SKILL.md) | C4 boundaries, compared options, interface/failure-mode table, lightweight ADR, inline Mermaid (+ optional `diagram-design`) | `candidate` |
-| [`prototype-building`](skills/prototype-building/SKILL.md) | 2-hour throwaway spike (ugly edge cases first) or thin-slice demo with R&D handoff notes; synthetic data only | `candidate` |
-| [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Evaluation-first AI spec: deterministic baseline check, 4-bucket eval set (incl. adversarial), no invented numbers, rollback | `approved` |
-| [`srs-and-requirements`](skills/srs-and-requirements/SKILL.md) | Unambiguous technical SRS in EARS syntax, bans untestable adjectives, traceable acceptance & verification test matrix | `candidate` |
+| [`solution-architecture`](skills/solution-architecture/SKILL.md) | C4/ACL/residency boundaries, compared options + pricing-meter audit, failure-mode table, lightweight ADR, inline Mermaid | `candidate` |
+| [`prototype-building`](skills/prototype-building/SKILL.md) | 2-hour throwaway spike or 1-slice synthetic demo (strict wishlist cuts, real-data scrub, R&D handoff notes) | `candidate` |
+| [`ai-feature-spec`](skills/ai-feature-spec/SKILL.md) | Evaluation-first AI spec: deterministic baseline check, 4-bucket eval set (incl. filter-safe adversarial), no invented numbers, rollback | `approved` |
+| [`srs-and-requirements`](skills/srs-and-requirements/SKILL.md) | Unambiguous technical SRS in EARS syntax with upstream source IDs, `[CONFLICT]` surfacing, and 100% traceable verification matrix | `candidate` |
 | [`backlog-and-epics`](skills/backlog-and-epics/SKILL.md) | Vertical, INVEST-checked R&D epics and tickets with binary acceptance criteria and risk-first `[SPIKE]` sequencing | `candidate` |
 | [`roadmap-and-release-planning`](skills/roadmap-and-release-planning/SKILL.md) | Now/Next/Later outcome roadmaps, explicit capacity cuts, designed to separate internal dates from customer-safe views | `candidate` |
 | [`executive-communication`](skills/executive-communication/SKILL.md) | <=1-page BLUF executive briefs highlighting customer impact, R&D execution proof, trade-offs, and binary asks | `candidate` |
-| [`user-documentation`](skills/user-documentation/SKILL.md) | Diátaxis user guides (strictly one mode per doc), `[VERIFY BEFORE PUBLISH]` tags, user-impact release notes | `candidate` |
+| [`user-documentation`](skills/user-documentation/SKILL.md) | Diátaxis guides & walkthroughs, pre-action secret/pitfall warnings, `[VERIFY BEFORE PUBLISH]` tags, ticket-free customer release notes | `candidate` |
 
 ### Optional Capabilities (5 — Opt-In via `--tier all`)
 
